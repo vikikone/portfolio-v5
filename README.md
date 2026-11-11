@@ -3,15 +3,7 @@
 <h4 align="center">My latest and greatest personal portfolio website</h4>
 
 <p align="center">
-  <a href="https://react.dev/">
-    <img src="https://img.shields.io/github/package-json/dependency-version/Viktoriia-code/portfolio-v5/react?label=React&logo=react" alt="React">
-  </a>
-  <a href="https://vite.dev/">
-    <img src="https://img.shields.io/github/package-json/devDependency-version/Viktoriia-code/portfolio-v5/vite?label=Vite&logo=vite" alt="Vite">
-  </a>
-  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">
-    <img src="https://img.shields.io/badge/JavaScript-ES6%2B-yellow?logo=javascript" alt="JavaScript">
-  </a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/github/package-json/dependency-version/Viktoriia-code/portfolio-v5/react?label=React&logo=react" alt="React"></a><a href="https://vite.dev/"><img src="https://img.shields.io/github/package-json/devDependency-version/Viktoriia-code/portfolio-v5/vite?label=Vite&logo=vite" alt="Vite"></a><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-ES6%2B-yellow?logo=javascript" alt="JavaScript"></a>
 </p>
 
 ## About
