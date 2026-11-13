@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
-import Header from './components/layout/Header';
 import WaveField from './components/ui/WaveField';
+import Header from './components/layout/Header';
+import Hero from './components/sections/Hero';
+import About from './components/sections/About';
 import { DARK_PALETTES, LIGHT_PALETTES } from './data/palettes';
 import { usePersistentState } from './hooks/usePersistentState';
 import { useBodyBackground } from './hooks/useBodyBackground';
@@ -23,11 +25,11 @@ function App() {
       {motion && <WaveField palettes={palettes} additive={theme === "dark"} onGround={setGround} />}
       <Header theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
       <main>
-        {/*<Hero />
-        <About />
-        <Projects />
+        <Hero />
+        <About motion={motion} />
+        {/* <Projects />
         <Skills />
-        <Contact />*/}
+        <Contact /> */}
       </main>
       {/*<Footer />*/}
     </div>

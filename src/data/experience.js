@@ -1,5 +1,5 @@
 export const EXPERIENCE = [
-    {
+  {
     date: "5/2026 - 9/2026",
     date_title: "MAY — SEP 2026",
     name: "Software Engineer Intern",
@@ -73,5 +73,5 @@ export const EXPERIENCE = [
       'Trained and mentored specialists on the position “EDI specialist and administrative assistant"'
     ],
     tech_stack: [ "EDI", "Confluence", "Microsoft Office", "JIRA", "Administration", "CRM" ]
-  },
+  }
 ];
