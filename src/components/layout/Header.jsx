@@ -1,18 +1,12 @@
 import { useState } from 'react';
+import Icon from '../ui/Icon';
 import { NAV_LINKS } from '../../data/navigation';
 import { ICONS } from '../../data/icons';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { useScrolled } from '../../hooks/useScrolled';
+import { pad } from '../../hooks/pad';
 
 const SECTION_IDS = NAV_LINKS.map(({ id }) => id);
-
-function Icon({ d }) {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 const Header = ({ theme, setTheme, motion, setMotion }) => {
   const activeSection = useActiveSection(SECTION_IDS);
@@ -44,9 +38,7 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
               }
               onClick={() => setIsMenuOpen(false)}
             >
-              <span className="lg-links-num">
-                {String(index).padStart(2, "0")}
-              </span>
+              <span className="lg-links-num">{pad(index)}</span>
               {label}
             </a>
           ))}

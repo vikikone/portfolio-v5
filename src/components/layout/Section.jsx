@@ -1,4 +1,5 @@
 import { NAV_LINKS } from '../../data/navigation';
+import { pad } from '../../hooks/pad';
 import { useReveal } from '../../hooks/useReveal';
 
 const Section = ({ id, index, title, className = "", children }) => {
@@ -8,7 +9,7 @@ const Section = ({ id, index, title, className = "", children }) => {
     <section id={id} ref={ref} className={`lg-section lg-reveal ${className}`}>
       <div className="lg-container">
         <div className="lg-section-head">
-          <span className="lg-section-num">{String(index).padStart(2, "0")}</span>
+          <span className="lg-section-num">{pad(index)}</span>
           <div>
             <p className="lg-eyebrow">{label}</p>
             <h2>{title}</h2>
@@ -17,7 +18,7 @@ const Section = ({ id, index, title, className = "", children }) => {
         {children}
       </div>
     </section>
-  );
+  )
 }
 
 export default Section

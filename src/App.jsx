@@ -4,6 +4,8 @@ import Header from './components/layout/Header';
 import Hero from './components/sections/Hero';
 import About from './components/sections/About';
 import Skills from './components/sections/Skills';
+import Projects from './components/sections/Projects';
+import Footer from './components/layout/Footer';
 import { DARK_PALETTES, LIGHT_PALETTES } from './data/palettes';
 import { usePersistentState } from './hooks/usePersistentState';
 import { useBodyBackground } from './hooks/useBodyBackground';
@@ -28,11 +30,11 @@ function App() {
       <main>
         <Hero />
         <About motion={motion} />
-        {/* <Projects /> */}
+        <Projects />
         <Skills />
         {/* <Contact /> */}
       </main>
-      {/*<Footer />*/}
+      <Footer />
     </div>
   )
 }
