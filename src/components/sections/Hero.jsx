@@ -1,11 +1,12 @@
 import { HIGHLIGHTS } from "../../data/highlights"
+import { PROFILE } from "../../data/profile"
 
 const Hero = () => {
   return (
     <section className="lg-hero" id="top">
       <div className="lg-container lg-hero-grid">
         <div>
-          <p className="lg-eyebrow">Software Engineer · Helsinki, Finland</p>
+          <p className="lg-eyebrow">{PROFILE.role} · {PROFILE.location}</p>
           <h1 className="lg-hero-title">Viktoriia Beloborodova</h1>
           <p className="lg-hero-lede">I build full-stack software and integrate enterprise systems supporting business operations.</p>
           <div className="lg-actions">
