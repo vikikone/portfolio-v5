@@ -1,8 +1,15 @@
-import React from 'react'
+import "../../index.css"
 
 const Footer = () => {
   return (
-    <div>Footer</div>
+    <footer className="lg-footer">
+      <div className="lg-container">
+        <span>© {new Date().getFullYear()} by Viktoriia Beloborodova</span>
+        <span className="lg-footer-links">
+          <a href="#top">Back to top ↑</a>
+        </span>
+      </div>
+    </footer>
   )
 }
 
