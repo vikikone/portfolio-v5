@@ -5,6 +5,7 @@ import { ICONS } from '../../data/icons';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { useScrolled } from '../../hooks/useScrolled';
 import { pad } from '../../hooks/pad';
+import { scrollToTop } from '../../utils/scrollToTop';
 
 const SECTION_IDS = NAV_LINKS.map(({ id }) => id);
 
@@ -16,9 +17,9 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
   return (
     <header className={`lg-nav${isScrolled ? " is-scrolled" : ""}`}>
       <div className="lg-container lg-nav-inner">
-        <a href="#top" className="lg-wordmark">
+        <span className="lg-header" onClick={() => scrollToTop(motion)}>
           Viktoriia Beloborodova
-        </a>
+        </span>
         <button
           className="lg-menu"
           aria-expanded={isMenuOpen}
