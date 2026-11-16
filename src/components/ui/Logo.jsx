@@ -1,0 +1,41 @@
+import { useEffect, useState } from "react";
+import "@/styles/logo.css";
+import "@/app.css";
+
+export default function Logo({ motion = true }) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!motion) return;
+
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 200);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  return (
+    <div
+      className={`logo ${
+        !motion ? "logo--static" : scrolled ? "logo--active" : ""
+      }`}
+    >
+      <span className="logo-slash" />
+
+      <span className="logo-reveal">
+        <span className="lg-header logo-name">
+          Viktoriia Beloborodova
+        </span>
+      </span>
+    </div>
+  );
+}
