@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { mixHex, rgba } from "../../utils/color";
+import { mixHex, rgba } from "@/utils/color";
 
 const HOLD = 14000;
 const FADE = 5000;

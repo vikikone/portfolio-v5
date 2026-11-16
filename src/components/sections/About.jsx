@@ -1,6 +1,6 @@
 import Section from '../layout/Section';
 import BackgroundSummary from '../ui/BackgroundSummary';
-import { ABOUT } from '../../data/about';
+import { ABOUT } from '@/data/about';
 
 const About = ({ motion }) => {
   return (

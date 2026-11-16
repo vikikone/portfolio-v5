@@ -1,5 +1,5 @@
-import { scrollToTop } from "../../utils/scrollToTop"
-import "../../index.css"
+import { scrollToTop } from "@/utils/scrollToTop"
+import "@/index.css"
 
 const Footer = () => {
   return (

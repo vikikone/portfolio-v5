@@ -1,5 +1,5 @@
-import { HIGHLIGHTS } from "../../data/highlights"
-import { PROFILE } from "../../data/profile"
+import { HIGHLIGHTS } from "@/data/highlights"
+import { PROFILE } from "@/data/profile"
 
 const Hero = () => {
   return (

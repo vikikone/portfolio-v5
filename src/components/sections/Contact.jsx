@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import Section from '../layout/Section';
-import { copyText } from '../../utils/copyText';
-import { PROFILE } from '../../data/profile';
-import { ICONS } from '../../data/icons';
-import "../../index.css";
+import { copyText } from '@/utils/copyText';
+import { PROFILE } from '@/data/profile';
+import { ICONS } from '@/data/icons';
+import "@/index.css";
 
 const Contact = () => {
   const [status, setStatus] = useState("idle");

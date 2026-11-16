@@ -1,6 +1,6 @@
-import { NAV_LINKS } from '../../data/navigation';
-import { pad } from '../../hooks/pad';
-import { useReveal } from '../../hooks/useReveal';
+import { NAV_LINKS } from '@/data/navigation';
+import { pad } from '@/hooks/pad';
+import { useReveal } from '@/hooks/useReveal';
 
 const Section = ({ id, index, title, className = "", children }) => {
   const ref = useReveal();

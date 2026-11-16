@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { EDUCATION } from "../../data/education";
-import { EXPERIENCE } from "../../data/experience";
+import { EDUCATION } from "@/data/education";
+import { EXPERIENCE } from "@/data/experience";
 
 const BG_PANELS = [
   { label: "Education", items: EDUCATION },
