@@ -5,6 +5,7 @@ import Hero from './components/sections/Hero';
 import About from './components/sections/About';
 import Skills from './components/sections/Skills';
 import Projects from './components/sections/Projects';
+import Contact from './components/sections/Contact';
 import Footer from './components/layout/Footer';
 import { DARK_PALETTES, LIGHT_PALETTES } from './data/palettes';
 import { usePersistentState } from './hooks/usePersistentState';
@@ -32,7 +33,7 @@ function App() {
         <About motion={motion} />
         <Projects />
         <Skills />
-        {/* <Contact /> */}
+        <Contact />
       </main>
       <Footer />
     </div>
