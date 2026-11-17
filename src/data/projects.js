@@ -109,20 +109,5 @@ export const PROJECTS = [
     bullets: [],
     images: [],
     stack: [{ layer: "Client", items: ["HTML", "CSS", "JavaScript"] },]
-  },
-  {
-    id: "suitcase-adventure-game",
-    date: "2024",
-    title: "Suitcase Adventure",
-    desc: "Web game that blends entertainment with environmental education, where players explore global destinations, aiming to reduce their carbon footprint while receiving feedback on their travel emissions.",
-    place_name: "Metropolia UAS",
-    location: "Espoo, Finland",
-    image_src: "/projects/suitcase_adventure.png",
-    code_link: "https://github.com/Viktoriia-code/suitcase-adventure-web",
-    category: "Game",
-    stats: [],
-    bullets: [],
-    images: [],
-    stack: [{ layer: "Client", items: ["HTML", "CSS", "JavaScript"] }, { layer: "Server", items: ["SQL", "Python", "API"] }]
-  },
+  }
 ];
