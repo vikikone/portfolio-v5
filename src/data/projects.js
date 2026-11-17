@@ -36,11 +36,12 @@ export const PROJECTS = [
       { value: "5", label: "UI Libraries" }
     ],
     bullets: [
-      "Built a responsive storefront UI with React and TailwindCSS.",
-      "Implemented client-side routing and site navigation with React Router DOM.",
-      "Added price range filtering with React Slider.",
-      "Gave users instant feedback on actions with React Toastify notifications.",
-      "Used Iconify for consistent icons across the interface."
+      "Designed the UI/UX in Figma.",
+      "Built the entire backend solo with Node.js and Express (MVC).",
+      "Designed the MongoDB database and models with Mongoose.",
+      "Created a REST API with 33 endpoints and JWT authentication.",
+      "Tested the API with Jest and Supertest.",
+      "Documented the API with Swagger."
     ],
     images: ["/projects/book-garden-1.png", "/projects/book-garden-2.png", "/projects/book-garden-3.jpg", "/projects/book-garden-4.jpg"],
     stack: [
