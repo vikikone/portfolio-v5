@@ -1,34 +1,54 @@
 export const PROJECTS = [
   {
-    id: "kanban-board",
-    date: "2022",
-    title: "Kanban board",
-    desc: "Web application that allows users to easily create, delete, and drag tasks across different columns for seamless task management.",
-    place_name: "Keuda",
-    image_src: "/projects/kanban.png",
-    link: "https://viktoriia-code.github.io/Java_Script/My%20JS%20projects/Project8-scrumdesk/",
-    code_link: "https://github.com/Viktoriia-code/Java_Script/tree/main/My%20JS%20projects/Project8-scrumdesk",
-    category: "Web Application",
-    stats: [],
-    bullets: [],
-    images: [],
-    stack: [{ layer: "Client", items: ["HTML", "CSS", "JavaScript"] },]
+    id: "karto-android",
+    date: "2025",
+    title: "Karto Android App",
+    desc: "Karto is an Android mobile application built with Kotlin that helps users plan and manage trips in an intuitive and practical way.",
+    link: "",
+    github: "https://github.com/Viktoriia-code/Karto",
+    category: "Mobile Application",
+    stats: [ 
+      { value: "2", label: "Routing Modes" },
+      { value: "5+", label: "Google APIs" },
+      { value: "4", label: "Developers" }
+    ],
+    bullets: [
+      "Built a user-friendly interface with Jetpack Compose.",
+      "Integrated Google Maps for navigation and location tracking.",
+      "Used Room for local data storage.",
+      "Added offline access to trip information.",
+      "Optimized responsiveness across Android devices."
+    ],
+    images: ["/projects/karto-1.gif", "/projects/karto-2.png", "/projects/karto-3.gif"],
+    stack: [{ layer: "Client", items: ["Kotlin", "Android SDK", "Jetpack Compose", "Room", "Google Maps"] },]
   },
   {
-    id: "guess-game",
+    id: "book-garden",
     date: "2022",
-    title: 'Game "Guess the Number"',
-    desc: "Interactive web memory game where players match pairs of face-down cards, aiming to complete the game with the fewest attempts possible.",
-    place_name: "KEUDA",
-    location: "Kerava, Finland",
-    image_src: "/projects/guess-game.png",
-    link: "https://viktoriia-code.github.io/Java_Script/Ryhm%C3%A4ty%C3%B6t/Projekti2-arvauspeli-ENG/",
-    code_link: "https://github.com/Viktoriia-code/Java_Script/tree/main/Ryhm%C3%A4ty%C3%B6t/Projekti2-arvauspeli-ENG",
-    category: "Game",
-    stats: [],
-    bullets: [],
-    images: [],
-    stack: [{ layer: "Client", items: ["HTML", "CSS", "JavaScript"] },]
+    title: 'Online shop "Book Garden"',
+    desc: "Online bookshop dedicated to selling a wide range of new books. The website has a login system, a shopping cart, and review functionality.",
+    live: "https://book-garden-be.onrender.com/",
+    github: "https://github.com/Viktoriia-code/Book-Garden-BE",
+    category: "Online Shop",
+    stats: [
+      { value: "33", label: "API Endpoints" },
+      { value: "6", label: "Data Resources" },
+      { value: "5", label: "UI Libraries" }
+    ],
+    bullets: [
+      "Built a responsive storefront UI with React and TailwindCSS.",
+      "Implemented client-side routing and site navigation with React Router DOM.",
+      "Added price range filtering with React Slider.",
+      "Gave users instant feedback on actions with React Toastify notifications.",
+      "Used Iconify for consistent icons across the interface."
+    ],
+    images: ["/projects/book-garden-1.png", "/projects/book-garden-2.png", "/projects/book-garden-3.jpg", "/projects/book-garden-4.jpg"],
+    stack: [
+      { layer: "Client", items: ["React", "TailwindCSS", "React Slider", "React Toastify"] },
+      { layer: "Server", items: ["Node.js", "Express", "JWT", "Swagger", "Jest", "Supertest"] },
+      { layer: "Database", items: ["MongoDB", "Mongoose"] },
+      { layer: "Deploy", items: ["Render", "Docker"] }
+    ]
   },
   {
     id: "memory-game",
