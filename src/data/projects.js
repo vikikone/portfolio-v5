@@ -79,35 +79,25 @@ export const PROJECTS = [
     ]
   },
   {
-    id: "cafe-webpage",
-    date: "2023",
-    title: "Coffee House",
-    desc: "Analog webpage for a cafe. ☕ The website has responsiveness for tablet and mobile devices and interactivity.",
-    place_name: "RS School",
-    location: "Kerava, Finland",
-    image_src: "/projects/cafe_webpage.png",
-    link: "https://viktoriia-code.github.io/RS_Stage1-Coffee-house/",
-    code_link: "https://github.com/Viktoriia-code/RS_Stage1-Coffee-house",
+    id: "tennis-club-webpage",
+    title: "Tennis Club",
+    desc: "A modern webpage for a local tennis club. The website has calendar and booking functionality.",
+    github: "https://github.com/Viktoriia-code/tennis-club-website",
+    live: "https://jarvenpaa-tennis.vercel.app/",
     category: "Web Application",
-    stats: [],
-    bullets: [],
-    images: [],
-    stack: [{ layer: "Client", items: ["HTML", "CSS", "JavaScript"] },]
-  },
-  {
-    id: "plants-webpage",
-    date: "2022",
-    title: "Plants",
-    desc: "Landing page of the site, which offers its services for growing plants in the garden and care for them, it is made adaptive and interactive. 🌱",
-    place_name: "RS School",
-    location: "Kerava, Finland",
-    image_src: "/projects/plants_webpage.png",
-    link: "https://viktoriia-code.github.io/RS_Stage0-Plants/",
-    code_link: "https://github.com/Viktoriia-code/RS_Stage0-Plants",
-    category: "Web Application",
-    stats: [],
-    bullets: [],
-    images: [],
-    stack: [{ layer: "Client", items: ["HTML", "CSS", "JavaScript"] },]
+    stats: [
+      { value: "11", label: "Pages" },
+      { value: "2", label: "Languages" }
+    ],
+    bullets: [
+      "Built the website for a tennis club with React, Vite and TypeScript.",
+      "Designed a responsive interface with Tailwind CSS.",
+      "Added a photo gallery with React PhotoSwipe.",
+      "Used Font Awesome and Heroicons for the icons.",
+      "Containerized the app with Docker and automated workflows with GitHub Actions.",
+      "Deployed the site on Vercel."
+    ],
+    images: ["/projects/tennis-club-1.png", "/projects/tennis-club-2.png", "/projects/tennis-club-3.png"],
+    stack: [{ layer: "Client", items: ["React", "TypeScript", "TailwindCSS"] },]
   }
 ];
