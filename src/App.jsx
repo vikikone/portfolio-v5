@@ -6,6 +6,7 @@ import About from '@/components/sections/About';
 import Skills from '@/components/sections/Skills';
 import Projects from '@/components/sections/Projects';
 import Contact from '@/components/sections/Contact';
+import Versions from '@/components/sections/Versions';
 import Footer from '@/components/layout/Footer';
 import { DARK_PALETTES, LIGHT_PALETTES } from '@/data/palettes';
 import { usePersistentState } from '@/hooks/usePersistentState';
@@ -19,6 +20,7 @@ function App() {
   const [theme, setTheme] = usePersistentState("lg-theme", getSystemTheme);
   const [motion, setMotion] = usePersistentState("lg-motion", () => !prefersReducedMotion());
   const palettes = theme === "dark" ? DARK_PALETTES : LIGHT_PALETTES;
+  const isVersionsPage = window.location.pathname.replace(/\/+$/, "") === "/versions";
   useBodyBackground(palettes[0].bg);
   useEffect(() => {
     setGround(palettes[0].bg);
@@ -28,13 +30,19 @@ function App() {
     <div className="lg" data-theme={theme}>
       {motion && <WaveField palettes={palettes} additive={theme === "dark"} onGround={setGround} />}
       <Header theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
-      <main>
-        <Hero />
-        <About motion={motion} />
-        <Projects />
-        <Skills />
-        <Contact />
-      </main>
+      {isVersionsPage ? (
+        <main>
+          <Versions />
+        </main>
+      ) : (
+        <main>
+          <Hero />
+          <About motion={motion} />
+          <Projects />
+          <Skills />
+          <Contact />
+        </main>
+      )}
       <Footer />
     </div>
   )

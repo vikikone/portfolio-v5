@@ -19,6 +19,7 @@ My personal portfolio website showcasing my background, experience, technical sk
 - **Home:** A brief introduction about me.
 - **About:** My background, education, and professional experience.
 - **Projects:** A selection of my software development projects.
+- **Archive:** Previous versions of my portfolio at `/versions/`.
 - **Contact:** Ways to get in touch with me.
 
 ## How to Run
