@@ -1,6 +1,5 @@
 import Section from "../layout/Section";
 import { PORTFOLIO_VERSIONS } from "@/data/versions";
-import { PROFILE } from "@/data/profile";
 import ProjectLinks from "../ui/ProjectLinks";
 
 const Versions = () => {
