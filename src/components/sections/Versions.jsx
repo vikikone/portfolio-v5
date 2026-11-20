@@ -13,11 +13,11 @@ const Versions = () => {
         <div className="lg-version-grid">
           {PORTFOLIO_VERSIONS.map((version) => (
             <article className="lg-version-card" key={version.id}>
-              <div className={`lg-version-preview is-${version.accent}`} aria-hidden="true">
+              <div className={`lg-version-preview is-${version.accent}`}>
+                {version.image ? (
+                  <img src={version.image} alt={`Preview of ${version.title}`} />
+                ) : null}
                 <span>{version.id}</span>
-                <i />
-                <i />
-                <i />
               </div>
               <div className="lg-version-content">
                 <div className="lg-version-meta">
