@@ -11,6 +11,7 @@ import Footer from '@/components/layout/Footer';
 import { DARK_PALETTES, LIGHT_PALETTES } from '@/data/palettes';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { useBodyBackground } from '@/hooks/useBodyBackground';
+import { useHashScroll } from '@/hooks/useHashScroll';
 import { getSystemTheme, prefersReducedMotion } from '@/utils/preferences';
 import '@/App.css';
 
@@ -25,6 +26,7 @@ function App() {
   useEffect(() => {
     setGround(palettes[0].bg);
   }, [palettes, motion]);
+  useHashScroll(!isVersionsPage);
 
   return (
     <div className="lg" data-theme={theme}>
