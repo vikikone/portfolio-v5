@@ -13,9 +13,9 @@ const EMPTY_SECTION_IDS = [];
 const Header = ({ theme, setTheme, motion, setMotion }) => {
   const isScrolled = useScrolled();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const isVersionsPage = window.location.pathname.replace(/\/+$/, "") === "/versions";
-  const activeSection = useActiveSection(isVersionsPage ? EMPTY_SECTION_IDS : SECTION_IDS);
-  const logoMotion = isVersionsPage ? false : motion;
+  const isPortfoliosPage = window.location.pathname.replace(/\/+$/, "") === "/portfolios";
+  const activeSection = useActiveSection(isPortfoliosPage ? EMPTY_SECTION_IDS : SECTION_IDS);
+  const logoMotion = isPortfoliosPage ? false : motion;
 
   return (
     <header className={`lg-nav${isScrolled ? " is-scrolled" : ""}`}>
@@ -33,7 +33,7 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
           {NAV_LINKS.map(({ id, label }, index) => (
             <a
               key={id}
-              href={isVersionsPage ? `/#${id}` : `#${id}`}
+              href={isPortfoliosPage ? `/#${id}` : `#${id}`}
               className={activeSection === id ? "is-active" : undefined}
               aria-current={
                 activeSection === id ? "location" : undefined

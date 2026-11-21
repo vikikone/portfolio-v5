@@ -4,20 +4,20 @@ import { ICONS } from "@/data/icons"
 import "@/index.css"
 
 const Footer = () => {
-  const isVersionsPage = window.location.pathname.replace(/\/+$/, "") === "/versions";
+  const isPortfoliosPage = window.location.pathname.replace(/\/+$/, "") === "/portfolios";
 
   return (
     <footer className="lg-footer">
       <div className="lg-container">
         <span>© {new Date().getFullYear()} by Viktoriia Beloborodova</span>
         <div className="lg-footer-links">
-          {isVersionsPage ? (
+          {isPortfoliosPage ? (
             <a className="lg-footer-link lg-footer-archive" href="/" aria-label="Back to current portfolio">
               <Icon d={ICONS.archive} />
               <span>Current portfolio</span>
             </a>
           ) : (
-            <a className="lg-footer-link lg-footer-archive" href="/versions" aria-label="View previous portfolio versions">
+            <a className="lg-footer-link lg-footer-archive" href="/portfolios" aria-label="View previous portfolios">
               <Icon d={ICONS.archive} />
               <span>Previous portfolios</span>
             </a>

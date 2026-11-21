@@ -1,14 +1,16 @@
 import Section from "../layout/Section";
-import { PORTFOLIO_VERSIONS } from "@/data/versions";
+import { PORTFOLIO_VERSIONS } from "@/data/portfolios";
 import ProjectLinks from "../ui/ProjectLinks";
 
-const Versions = () => {
+const Portfolios = () => {
   return (
-    <Section id="versions" index={0} label="Archive" title="Previous portfolios">
-      <div className="lg-versions">
-        <p className="lg-versions-intro">
-          I rebuild my portfolio whenever I've learned enough to do it better. These are the earlier ones, still online if you're curious.
-        </p>
+    <Section id="portfolios" index={0} label="Archive" title="Previous portfolios">
+      <div className="lg-portfolios">
+        <div className="lg-prose">
+          <p>
+            I rebuild my portfolio whenever I've learned enough to do it better. These are the earlier ones, still online if you're curious.
+          </p>
+        </div>
         <div className="lg-version-grid">
           {PORTFOLIO_VERSIONS.map((version) => (
             <article className="lg-version-card" key={version.id}>
@@ -25,6 +27,13 @@ const Versions = () => {
                 </div>
                 <h3>{version.title}</h3>
                 <p>{version.description}</p>
+                <span className="stk-items">
+                  {version.stack.map((t) => (
+                    <span key={t} className="stk-item">
+                      {t}
+                    </span>
+                  ))}
+                </span>
                 <ProjectLinks project={version} /> 
               </div>
             </article>
@@ -32,7 +41,7 @@ const Versions = () => {
         </div>
       </div>
 
-      <div className="lg-actions lg-versions-back">
+      <div className="lg-actions lg-portfolios-back">
         <a className="lg-btn" href="/">
           ← Back to current portfolio
         </a>
@@ -42,4 +51,4 @@ const Versions = () => {
   );
 };
 
-export default Versions;
+export default Portfolios;

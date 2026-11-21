@@ -6,7 +6,7 @@ import About from '@/components/sections/About';
 import Skills from '@/components/sections/Skills';
 import Projects from '@/components/sections/Projects';
 import Contact from '@/components/sections/Contact';
-import Versions from '@/components/sections/Versions';
+import Portfolios from '@/components/sections/Portfolios';
 import Footer from '@/components/layout/Footer';
 import { DARK_PALETTES, LIGHT_PALETTES } from '@/data/palettes';
 import { usePersistentState } from '@/hooks/usePersistentState';
@@ -21,20 +21,20 @@ function App() {
   const [theme, setTheme] = usePersistentState("lg-theme", getSystemTheme);
   const [motion, setMotion] = usePersistentState("lg-motion", () => !prefersReducedMotion());
   const palettes = theme === "dark" ? DARK_PALETTES : LIGHT_PALETTES;
-  const isVersionsPage = window.location.pathname.replace(/\/+$/, "") === "/versions";
+  const isPortfoliosPage = window.location.pathname.replace(/\/+$/, "") === "/portfolios";
   useBodyBackground(palettes[0].bg);
   useEffect(() => {
     setGround(palettes[0].bg);
   }, [palettes, motion]);
-  useHashScroll(!isVersionsPage);
+  useHashScroll(!isPortfoliosPage);
 
   return (
     <div className="lg" data-theme={theme}>
       {motion && <WaveField palettes={palettes} additive={theme === "dark"} onGround={setGround} />}
       <Header theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
-      {isVersionsPage ? (
+      {isPortfoliosPage ? (
         <main>
-          <Versions />
+          <Portfolios />
         </main>
       ) : (
         <main>
