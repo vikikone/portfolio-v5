@@ -24,10 +24,10 @@ export default function Logo({ motion = true }) {
   }, []);
 
   return (
-    <div
-      className={`logo ${
-        !motion ? "logo--static" : scrolled ? "logo--active" : ""
-      }`}
+    <a 
+      href="/" 
+      aria-label="Back to home"
+      className={`logo ${!motion ? "logo--static" : scrolled ? "logo--active" : ""}`}
     >
       <span className="logo-slash" />
 
@@ -36,6 +36,6 @@ export default function Logo({ motion = true }) {
           Viktoriia Beloborodova
         </span>
       </span>
-    </div>
+    </a>
   );
 }

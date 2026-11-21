@@ -8,17 +8,19 @@ import { pad } from '@/hooks/pad';
 import Logo from '../ui/Logo';
 
 const SECTION_IDS = NAV_LINKS.map(({ id }) => id);
+const EMPTY_SECTION_IDS = [];
 
 const Header = ({ theme, setTheme, motion, setMotion }) => {
-  const activeSection = useActiveSection(SECTION_IDS);
   const isScrolled = useScrolled();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isVersionsPage = window.location.pathname.replace(/\/+$/, "") === "/versions";
+  const activeSection = useActiveSection(isVersionsPage ? EMPTY_SECTION_IDS : SECTION_IDS);
+  const logoMotion = isVersionsPage ? false : motion;
 
   return (
     <header className={`lg-nav${isScrolled ? " is-scrolled" : ""}`}>
       <div className="lg-container lg-nav-inner">
-        <Logo motion={motion} />
+        <Logo motion={logoMotion} />
         <button
           className="lg-menu"
           aria-expanded={isMenuOpen}

@@ -10,6 +10,10 @@ export function useActiveSection(ids, ratio = 0.35) {
     let frame = 0;
     const update = () => {
       frame = 0;
+      if (ids.length === 0) {
+        setActive(null);
+        return;
+      }
       const doc = document.documentElement;
       if (window.scrollY > 0 && window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
         setActive(ids[ids.length - 1]);

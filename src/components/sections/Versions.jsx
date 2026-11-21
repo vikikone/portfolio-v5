@@ -4,11 +4,10 @@ import ProjectLinks from "../ui/ProjectLinks";
 
 const Versions = () => {
   return (
-    <Section id="versions" index={0} label="Archive" title="Previous versions">
+    <Section id="versions" index={0} label="Archive" title="Previous portfolios">
       <div className="lg-versions">
         <p className="lg-versions-intro">
-          Every portfolio is a snapshot in time. Here is how mine has changed
-          as I have grown as a developer.
+          I rebuild my portfolio whenever I've learned enough to do it better. These are the earlier ones, still online if you're curious.
         </p>
         <div className="lg-version-grid">
           {PORTFOLIO_VERSIONS.map((version) => (
@@ -32,6 +31,13 @@ const Versions = () => {
           ))}
         </div>
       </div>
+
+      <div className="lg-actions lg-versions-back">
+        <a className="lg-btn" href="/">
+          ← Back to current portfolio
+        </a>
+      </div>
+
     </Section>
   );
 };
