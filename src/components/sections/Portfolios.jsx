@@ -7,7 +7,7 @@ const Portfolios = () => {
   return (
     <Section id="portfolios" index={0} label="Archive" title="Previous portfolios">
       <div className="lg-portfolios">
-        <div className="lg-skills lg-indent">
+        <div className="lg-skills">
           {PORTFOLIO_VERSIONS.map((version) => (
             <article className="lg-version-card" key={version.id}>
               <div className={`lg-version-preview`}>

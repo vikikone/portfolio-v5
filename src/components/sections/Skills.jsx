@@ -4,7 +4,7 @@ import Section from "../layout/Section"
 const Skills = () => {
   return (
     <Section id="skills" index={3} title="Tools I work with">
-      <dl className="lg-skills lg-indent">
+      <dl className="lg-skills">
         {SKILLS.map((g) => (
           <div key={g.category}>
             <dt>{g.category}</dt>
