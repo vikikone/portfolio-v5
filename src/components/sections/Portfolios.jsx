@@ -7,23 +7,11 @@ const Portfolios = () => {
   return (
     <Section id="portfolios" index={0} label="Archive" title="Previous portfolios">
       <div className="lg-portfolios">
-        <div className="lg-prose">
-          <p>
-            I rebuild my portfolio whenever I've learned enough to do it better. These are the earlier ones, still online if you're curious.
-          </p>
-        </div>
-        <div className="lg-version-grid">
+        <div className="lg-skills lg-indent">
           {PORTFOLIO_VERSIONS.map((version) => (
-            <article className="lg-version-card lg-stk" key={version.id}>
-              <div className={`lg-version-preview is-${version.accent}`}>
+            <article className="lg-version-card" key={version.id}>
+              <div className={`lg-version-preview`}>
                 <img src={version.image} alt={`Preview of ${version.title}`} />
-                <ul className="lg-version-tags stk-items" aria-label="Technology stack">
-                  {version.stack.map((tag) => (
-                    <li key={tag} className="stk-item">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
               </div>
               <div className="lg-version-content">
                 <div className="lg-version-meta">
@@ -32,6 +20,7 @@ const Portfolios = () => {
                 </div>
                 <h3>{version.title}</h3>
                 <p>{version.description}</p>
+                <p className="lg-version-stack">{version.stack.join(" / ")}</p>
                 <ProjectLinks project={version} />
               </div>
             </article>
