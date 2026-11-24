@@ -1,7 +1,7 @@
-import { scrollToTop } from "@/utils/scrollToTop"
 import Icon from "@/components/ui/Icon"
 import { ICONS } from "@/data/icons"
 import "@/index.css"
+import { scrollToTop } from "@/utils/scrollToTop"
 
 const Footer = () => {
   const isPortfoliosPage = window.location.pathname.replace(/\/+$/, "") === "/portfolios";
