@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import "@/styles/logo.css";
 import "@/app.css";
+import "@/styles/logo.css";
+import { useEffect, useState } from "react";
 
 export default function Logo({ motion = true }) {
   const [scrolled, setScrolled] = useState(false);
