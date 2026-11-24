@@ -21,7 +21,7 @@ export default function Logo({ motion = true }) {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [motion]);
 
   return (
     <a 

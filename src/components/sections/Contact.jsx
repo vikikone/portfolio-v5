@@ -35,12 +35,21 @@ const Contact = () => {
         </div>
         <div className="lg-actions">
           <a className="lg-btn lg-btn-primary" href={`mailto:${PROFILE.email}`}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d={ICONS.email} />
+            </svg>
             Open in email app ↗
           </a>
           <a className="lg-btn" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d={ICONS.linkedin} />
+            </svg>
             LinkedIn ↗
           </a>
           <a className="lg-btn" href={PROFILE.github} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d={ICONS.github} />
+            </svg>
             GitHub ↗
           </a>
         </div>

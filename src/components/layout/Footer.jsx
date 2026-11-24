@@ -9,7 +9,7 @@ const Footer = () => {
   return (
     <footer className="lg-footer">
       <div className="lg-container">
-        <span>© {new Date().getFullYear()} by Viktoriia Beloborodova</span>
+        <span>© 2026 by Viktoriia Beloborodova</span>
         <div className="lg-footer-links">
           {isPortfoliosPage ? (
             <a className="lg-footer-link lg-footer-archive" href="/" aria-label="Back to current portfolio">
