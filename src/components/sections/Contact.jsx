@@ -3,6 +3,7 @@ import Section from '../layout/Section';
 import { copyText } from '@/utils/copyText';
 import { PROFILE } from '@/data/profile';
 import { ICONS } from '@/data/icons';
+import LinkButton from '../ui/LinkButton';
 import "@/index.css";
 
 const Contact = () => {
@@ -34,24 +35,15 @@ const Contact = () => {
           </button>
         </div>
         <div className="lg-actions">
-          <a className="lg-btn lg-btn-primary" href={`mailto:${PROFILE.email}`}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d={ICONS.email} />
-            </svg>
-            Open in email app ↗
-          </a>
-          <a className="lg-btn" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d={ICONS.linkedin} />
-            </svg>
-            LinkedIn ↗
-          </a>
-          <a className="lg-btn" href={PROFILE.github} target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d={ICONS.github} />
-            </svg>
-            GitHub ↗
-          </a>
+          <LinkButton
+            href={`mailto:${PROFILE.email}`}
+            icon={ICONS.email}
+            label="Open in email app"
+            primary
+            external={false}
+          />
+          <LinkButton href={PROFILE.linkedin} icon={ICONS.linkedin} label="LinkedIn" />
+          <LinkButton href={PROFILE.github} icon={ICONS.github} label="GitHub" />
         </div>
       </div>
     </Section>
