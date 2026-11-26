@@ -22,6 +22,32 @@ My personal portfolio website showcasing my background, experience, technical sk
 - **Archive:** Previous versions of my portfolio at `/portfolios/`.
 - **Contact:** Ways to get in touch with me.
 
+## Project Architecture
+
+The site is a React single-page application built with Vite. `src/main.jsx` mounts the app, and `src/App.jsx` composes the shared layout and page sections. The archive view is selected when the pathname is `/portfolios`; otherwise, the main portfolio sections are rendered.
+
+```text
+src/
+├── App.jsx                 # App composition, theme and page selection
+├── main.jsx                # React entry point
+├── components/
+│   ├── layout/             # Shared header, footer and section layout
+│   ├── sections/           # Portfolio page sections
+│   └── ui/                 # Reusable presentation components
+├── data/                   # Portfolio content and configuration
+├── hooks/                  # Reusable React state and behavior
+├── styles/                 # Component-specific stylesheets
+├── utils/                  # Shared helper functions
+├── App.css                 # App-level styles
+└── index.css               # Global styles
+```
+
+- **Content:** The modules in `src/data/` provide the profile, projects, skills, navigation, and other content rendered by the sections.
+- **Behavior:** Hooks in `src/hooks/` encapsulate interactions such as scrolling, carousel state, persistent preferences, and reveal effects. Helpers in `src/utils/` provide shared functions.
+- **Presentation:** `src/components/sections/` contains the main page sections, `src/components/layout/` provides shared page structure, and `src/components/ui/` contains reusable interface elements.
+- **Assets and styling:** Static images and icons are in `public/`; global and app-wide styles are in `src/index.css` and `src/App.css`, with component styles in `src/styles/`.
+- **Imports:** The `@` alias in `vite.config.js` points to `src/`, allowing imports such as `@/components/...`.
+
 ## How to Run
 
 Clone the repository, navigate to the project directory, and install dependencies:
