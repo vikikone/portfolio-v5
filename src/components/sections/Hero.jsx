@@ -1,5 +1,6 @@
 import { HIGHLIGHTS } from "@/data/highlights"
 import { PROFILE } from "@/data/profile"
+import LinkButton from "../ui/LinkButton"
 
 const Hero = () => {
   return (
@@ -10,12 +11,8 @@ const Hero = () => {
           <h1 className="lg-hero-title">Viktoriia Beloborodova</h1>
           <p className="lg-hero-lede">I build full-stack software and integrate enterprise systems supporting business operations.</p>
           <div className="lg-actions">
-            <a className="lg-btn lg-btn-primary" href="#projects">
-              Selected work
-            </a>
-            <a className="lg-btn" href="#contact">
-              Contact me
-            </a>
+            <LinkButton href="#projects" label="Selected work" primary />
+            <LinkButton href="#contact" label="Contact me" />
           </div>
         </div>
         <dl className="lg-ledger">

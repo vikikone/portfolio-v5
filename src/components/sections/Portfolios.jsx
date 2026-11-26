@@ -1,5 +1,6 @@
-import Section from "../layout/Section";
 import { PORTFOLIO_VERSIONS } from "@/data/portfolios";
+import Section from "../layout/Section";
+import LinkButton from "../ui/LinkButton";
 import ProjectLinks from "../ui/ProjectLinks";
 
 const Portfolios = () => {
@@ -24,13 +25,9 @@ const Portfolios = () => {
           </article>
         ))}
       </div>
-
       <div className="lg-actions lg-portfolios-back">
-        <a className="lg-btn" href="/">
-          ← Back to current portfolio
-        </a>
+        <LinkButton href="/" label="← Back to current portfolio" />
       </div>
-
     </Section>
   );
 };

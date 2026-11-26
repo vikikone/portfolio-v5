@@ -40,10 +40,9 @@ const Contact = () => {
             icon={ICONS.email}
             label="Open in email app"
             primary
-            external={false}
           />
-          <LinkButton href={PROFILE.linkedin} icon={ICONS.linkedin} label="LinkedIn" />
-          <LinkButton href={PROFILE.github} icon={ICONS.github} label="GitHub" />
+          <LinkButton href={PROFILE.linkedin} icon={ICONS.linkedin} label="LinkedIn" external />
+          <LinkButton href={PROFILE.github} icon={ICONS.github} label="GitHub" external />
         </div>
       </div>
     </Section>
