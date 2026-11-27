@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCarousel } from "@/hooks/useCarousel";
 import "@/styles/carousel.css";
 
@@ -13,7 +13,15 @@ function Chevron({ flip }) {
 export default function Carousel({ images, title, thumbs = false, interval = 5000, className = "" }) {
   const { ref, index, running, go, next, prev, holdHandlers } = useCarousel(images.length, interval);
   const touchX = useRef(null);
+  const dialogRef = useRef(null);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
   const many = images.length > 1;
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (lightboxIndex !== null && !dialog.open) dialog.showModal();
+    if (lightboxIndex === null && dialog.open) dialog.close();
+  }, [lightboxIndex]);
 
   const onTouchStart = (e) => {
     touchX.current = e.touches[0].clientX;
@@ -36,14 +44,23 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
     >
       <div className="car-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {images.map((src, i) => (
-          <img
+          <button
             key={src}
-            src={src}
-            alt={i === index ? `${title} screenshot ${i + 1} of ${images.length}` : ""}
+            type="button"
+            className={`car-image-trigger${i === index ? " is-active" : ""}`}
             aria-hidden={i !== index}
-            loading="lazy"
-            className={i === index ? "is-active" : undefined}
-          />
+            tabIndex={i === index ? 0 : -1}
+            aria-label={`Enlarge ${title} screenshot ${i + 1} of ${images.length}`}
+            onClick={() => setLightboxIndex(i)}
+          >
+            <img
+              src={src}
+              alt=""
+              loading="lazy"
+              className={i === index ? "is-active" : undefined}
+            />
+            {i === index && <span className="car-zoom-icon" aria-hidden="true">+</span>}
+          </button>
         ))}
         {many && (
           <>
@@ -85,6 +102,32 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
           ))}
         </div>
       )}
+      <dialog
+        ref={dialogRef}
+        className="car-lightbox"
+        aria-label={`${title} screenshot`}
+        onClose={() => setLightboxIndex(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialogRef.current.close();
+        }}
+      >
+        {lightboxIndex !== null && (
+          <>
+            <button
+              type="button"
+              className="car-lightbox-close"
+              aria-label="Close enlarged screenshot"
+              onClick={() => dialogRef.current.close()}
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <img
+              src={images[lightboxIndex]}
+              alt={`${title} screenshot ${lightboxIndex + 1} of ${images.length}`}
+            />
+          </>
+        )}
+      </dialog>
     </div>
   )
 }
