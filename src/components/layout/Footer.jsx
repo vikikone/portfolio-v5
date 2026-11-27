@@ -8,7 +8,7 @@ const Footer = () => {
 
   return (
     <footer className="lg-footer">
-      <div className="lg-container">
+      <div className="container">
         <span>© 2026 by Viktoriia Beloborodova</span>
         <div className="lg-footer-links">
           {isPortfoliosPage ? (

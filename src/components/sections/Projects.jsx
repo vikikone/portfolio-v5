@@ -13,7 +13,7 @@ const Projects = () => {
     <Section id="projects" index={2} title="Selected work">
       <div className="lg-projects">
         <nav className="lg-proj-index" aria-label="Projects">
-          <p className="lg-eyebrow">Index</p>
+          <p className="eyebrow">Index</p>
           <ol>
             {PROJECTS.map((p, i) => {
               const anchor = PROJECT_ANCHORS[i];

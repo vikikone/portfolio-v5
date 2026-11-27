@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import Icon from '../ui/Icon';
-import { NAV_LINKS } from '@/data/navigation';
 import { ICONS } from '@/data/icons';
+import { NAV_LINKS } from '@/data/navigation';
+import { pad } from '@/hooks/pad';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useScrolled } from '@/hooks/useScrolled';
-import { pad } from '@/hooks/pad';
+import { useState } from 'react';
+import Icon from '../ui/Icon';
 import Logo from '../ui/Logo';
 
 const SECTION_IDS = NAV_LINKS.map(({ id }) => id);
@@ -19,7 +19,7 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
 
   return (
     <header className={`lg-nav${isScrolled ? " is-scrolled" : ""}`}>
-      <div className="lg-container lg-nav-inner">
+      <div className="container lg-nav-inner">
         <Logo motion={logoMotion} />
         <button
           className="lg-menu"

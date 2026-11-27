@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 import { EDUCATION } from "@/data/education";
 import { EXPERIENCE } from "@/data/experience";
+import { useEffect, useState } from "react";
 
 const BG_PANELS = [
   { label: "Education", items: EDUCATION },
@@ -15,7 +15,7 @@ function BackgroundRows({ items, className = "" }) {
           <span className="lg-background-date">{date_title}</span>
           <div>
             {name}
-            <p className="lg-eyebrow">
+            <p className="eyebrow">
               {place_name} · {location}
             </p>
           </div>
@@ -44,7 +44,7 @@ const BackgroundSummary = ({ animate }) => {
       <div className="lg-courses">
         {BG_PANELS.map((p) => (
           <div key={p.label} className="lg-background-block">
-            <p className="lg-eyebrow">{p.label}</p>
+            <p className="eyebrow">{p.label}</p>
             <BackgroundRows items={p.items} />
           </div>
         ))}

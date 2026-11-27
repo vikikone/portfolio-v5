@@ -1,10 +1,10 @@
+import { ICONS } from '@/data/icons';
+import { PROFILE } from '@/data/profile';
+import "@/index.css";
+import { copyText } from '@/utils/copyText';
 import { useEffect, useState } from 'react';
 import Section from '../layout/Section';
-import { copyText } from '@/utils/copyText';
-import { PROFILE } from '@/data/profile';
-import { ICONS } from '@/data/icons';
 import LinkButton from '../ui/LinkButton';
-import "@/index.css";
 
 const Contact = () => {
   const [status, setStatus] = useState("idle");
@@ -34,7 +34,7 @@ const Contact = () => {
             </span>
           </button>
         </div>
-        <div className="lg-actions">
+        <div className="actions">
           <LinkButton
             href={`mailto:${PROFILE.email}`}
             icon={ICONS.email}

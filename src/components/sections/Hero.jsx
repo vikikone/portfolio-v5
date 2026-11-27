@@ -4,18 +4,18 @@ import LinkButton from "../ui/LinkButton"
 
 const Hero = () => {
   return (
-    <section className="lg-hero" id="top">
-      <div className="lg-container lg-hero-grid">
+    <section className="hero" id="top">
+      <div className="container hero-grid">
         <div>
-          <p className="lg-eyebrow">{PROFILE.role} · {PROFILE.location}</p>
-          <h1 className="lg-hero-title">Viktoriia Beloborodova</h1>
-          <p className="lg-hero-lede">I build full-stack software and integrate enterprise systems supporting business operations.</p>
-          <div className="lg-actions">
+          <p className="eyebrow">{PROFILE.role} · {PROFILE.location}</p>
+          <h1 className="hero-title">Viktoriia Beloborodova</h1>
+          <p className="hero-lede">I build full-stack software and integrate enterprise systems supporting business operations.</p>
+          <div className="actions">
             <LinkButton href="#projects" label="Selected work" primary />
             <LinkButton href="#contact" label="Contact me" />
           </div>
         </div>
-        <dl className="lg-ledger">
+        <dl className="ledger">
           {HIGHLIGHTS.map((h) => (
             <div key={h.label}>
               <dt>{h.label}</dt>

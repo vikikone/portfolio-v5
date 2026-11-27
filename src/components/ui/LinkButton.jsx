@@ -8,7 +8,7 @@ const LinkButton = ({
 }) => {
   return (
     <a
-      className={`lg-btn${primary ? " lg-btn-primary" : ""}`}
+      className={`btn${primary ? " btn-primary" : ""}`}
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
