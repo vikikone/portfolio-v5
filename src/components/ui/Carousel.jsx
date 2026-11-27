@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
 import { useCarousel } from "@/hooks/useCarousel";
 import "@/styles/carousel.css";
+import { useEffect, useRef, useState } from "react";
 
 function Chevron({ flip }) {
   return (
