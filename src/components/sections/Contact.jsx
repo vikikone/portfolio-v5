@@ -17,33 +17,31 @@ const Contact = () => {
 
   return (
     <Section id="contact" index={4} title="Let's talk">
-      <div className="lg-indent">
-        <p className="lg-contact-blurb">{PROFILE.contact_blurb}</p>
-        <div className="lg-contact-email">
-          <span className="lg-contact-email-text">{PROFILE.email}</span>
-          <button
-            className={`lg-copy-button${status === "copied" ? " is-copied" : ""}`}
-            aria-label={PROFILE.copy_hint[status]}
-            onClick={async () => setStatus((await copyText(PROFILE.email)) ? "copied" : "failed")}
-          >
-            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
-              <path d={ICONS.copy} />
-            </svg>
-            <span className="lg-copy-tooltip" role="status">
-              {PROFILE.copy_hint[status]}
-            </span>
-          </button>
-        </div>
-        <div className="actions">
-          <LinkButton
-            href={`mailto:${PROFILE.email}`}
-            icon={ICONS.email}
-            label="Open in email app"
-            primary
-          />
-          <LinkButton href={PROFILE.linkedin} icon={ICONS.linkedin} label="LinkedIn" external />
-          <LinkButton href={PROFILE.github} icon={ICONS.github} label="GitHub" external />
-        </div>
+      <p className="contact-blurb">{PROFILE.contact_blurb}</p>
+      <div className="contact-email">
+        <span className="contact-email-text">{PROFILE.email}</span>
+        <button
+          className={`copy-button${status === "copied" ? " is-copied" : ""}`}
+          aria-label={PROFILE.copy_hint[status]}
+          onClick={async () => setStatus((await copyText(PROFILE.email)) ? "copied" : "failed")}
+        >
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+            <path d={ICONS.copy} />
+          </svg>
+          <span className="copy-tooltip" role="status">
+            {PROFILE.copy_hint[status]}
+          </span>
+        </button>
+      </div>
+      <div className="actions">
+        <LinkButton
+          href={`mailto:${PROFILE.email}`}
+          icon={ICONS.email}
+          label="Open in email app"
+          primary
+        />
+        <LinkButton href={PROFILE.linkedin} icon={ICONS.linkedin} label="LinkedIn" external />
+        <LinkButton href={PROFILE.github} icon={ICONS.github} label="GitHub" external />
       </div>
     </Section>
   )

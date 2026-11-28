@@ -18,18 +18,18 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
   const logoMotion = isPortfoliosPage ? false : motion;
 
   return (
-    <header className={`lg-nav${isScrolled ? " is-scrolled" : ""}`}>
-      <div className="container lg-nav-inner">
+    <header className={`nav${isScrolled ? " is-scrolled" : ""}`}>
+      <div className="container nav-inner">
         <Logo motion={logoMotion} />
         <button
           className="lg-menu"
           aria-expanded={isMenuOpen}
-          aria-controls="lg-links"
+          aria-controls="links"
           onClick={() => setIsMenuOpen((prev) => !prev)}
         >
           {isMenuOpen ? "Close" : "Menu"}
         </button>
-        <nav id="lg-links" className={`lg-links${isMenuOpen ? " is-open" : ""}`} aria-label="Primary">
+        <nav id="links" className={`links${isMenuOpen ? " is-open" : ""}`} aria-label="Primary">
           {NAV_LINKS.map(({ id, label }, index) => (
             <a
               key={id}
@@ -40,15 +40,15 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
               }
               onClick={() => setIsMenuOpen(false)}
             >
-              <span className="lg-links-num">{pad(index)}</span>
+              <span className="links-num">{pad(index)}</span>
               {label}
             </a>
           ))}
         </nav>
 
-        <div className="lg-tools">
+        <div className="tools">
           <button
-            className="lg-tool"
+            className="tool"
             onClick={() => setMotion((prev) => !prev)}
             aria-label={motion ? "Turn off animations" : "Turn on animations"}
             aria-pressed={motion}
@@ -58,7 +58,7 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
           </button>
 
           <button
-            className="lg-tool"
+            className="tool"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             title={theme === "dark" ? "Light theme" : "Dark theme"}

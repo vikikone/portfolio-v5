@@ -6,10 +6,10 @@ const Section = ({ id, index, title, className = "", label, children }) => {
   const ref = useReveal();
   const eyebrow = label ?? NAV_LINKS.find((l) => l.id === id)?.label ?? "";
   return (
-    <section id={id} ref={ref} className={`lg-section lg-reveal ${className}`}>
+    <section id={id} ref={ref} className={`section reveal ${className}`}>
       <div className="container">
-        <div className="lg-section-head">
-          <span className="lg-section-num">{pad(index)}</span>
+        <div className="section-head">
+          <span className="section-num">{pad(index)}</span>
           <div>
             <p className="eyebrow">{eyebrow}</p>
             <h2>{title}</h2>

@@ -11,8 +11,8 @@ const Projects = () => {
 
   return (
     <Section id="projects" index={2} title="Selected work">
-      <div className="lg-projects">
-        <nav className="lg-proj-index" aria-label="Projects">
+      <div className="projects">
+        <nav className="proj-index" aria-label="Projects">
           <p className="eyebrow">Index</p>
           <ol>
             {PROJECTS.map((p, i) => {
@@ -24,16 +24,16 @@ const Projects = () => {
                     className={active === anchor ? "is-active" : undefined}
                     aria-current={active === anchor ? "location" : undefined}
                   >
-                    <span className="lg-proj-num">P.{pad(i)}</span>
-                    <span className="lg-proj-title">{p.title}</span>
-                    <span className="lg-proj-cat">{p.category}</span>
+                    <span className="proj-num">P.{pad(i)}</span>
+                    <span className="proj-title">{p.title}</span>
+                    <span className="proj-cat">{p.category}</span>
                   </a>
                 </li>
               );
             })}
           </ol>
         </nav>
-        <div className="lg-cases">
+        <div>
           {PROJECTS.map((p, i) => (
             <CaseStudy key={p.id} project={p} index={i} />
           ))}
