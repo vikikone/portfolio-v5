@@ -42,12 +42,6 @@ src/
 └── index.css               # Global styles
 ```
 
-- **Content:** The modules in `src/data/` provide the profile, projects, skills, navigation, and other content rendered by the sections.
-- **Behavior:** Hooks in `src/hooks/` encapsulate interactions such as scrolling, carousel state, persistent preferences, and reveal effects. Helpers in `src/utils/` provide shared functions.
-- **Presentation:** `src/components/sections/` contains the main page sections, `src/components/layout/` provides shared page structure, and `src/components/ui/` contains reusable interface elements.
-- **Assets and styling:** Static images and icons are in `public/`; global and app-wide styles are in `src/index.css` and `src/App.css`, with component styles in `src/styles/`.
-- **Imports:** The `@` alias in `vite.config.js` points to `src/`, allowing imports such as `@/components/...`.
-
 ## How to Run
 
 Clone the repository, navigate to the project directory, and install dependencies:
