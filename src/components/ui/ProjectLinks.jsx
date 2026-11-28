@@ -1,8 +1,8 @@
 const ProjectLinks = ({ project }) => {
   return (
-    <div className="lg-case-links">
+    <div className="portfolio-links">
       {project.live && (
-        <a href={project.live} target="_blank" rel="noopener noreferrer">
+        <a href={project.live} target="_blank" rel="noopener noreferrer" className="portfolio-link-primary">
           Live ↗
         </a>
       )}
