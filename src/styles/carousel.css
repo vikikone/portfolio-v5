@@ -54,29 +54,6 @@
   opacity: 1;
 }
 
-.car-zoom-icon {
-  position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 1px solid var(--car-border);
-  border-radius: 50%;
-  background: var(--car-btn-bg);
-  color: var(--car-btn-fg);
-  font-size: 1.4rem;
-  line-height: 1;
-  opacity: 0;
-  transition: opacity 150ms ease;
-}
-
-.car-image-trigger:hover .car-zoom-icon,
-.car-image-trigger:focus-visible .car-zoom-icon {
-  opacity: 1;
-}
-
 .car-lightbox {
   position: fixed;
   inset: 0;

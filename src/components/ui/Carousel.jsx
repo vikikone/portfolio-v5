@@ -59,7 +59,6 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
               loading="lazy"
               className={i === index ? "is-active" : undefined}
             />
-            {i === index && <span className="car-zoom-icon" aria-hidden="true">+</span>}
           </button>
         ))}
         {many && (
