@@ -22,7 +22,7 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
       <div className="container nav-inner">
         <Logo motion={logoMotion} />
         <button
-          className="lg-menu"
+          className="menu"
           aria-expanded={isMenuOpen}
           aria-controls="links"
           onClick={() => setIsMenuOpen((prev) => !prev)}

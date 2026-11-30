@@ -9,10 +9,10 @@ const BG_PANELS = [
 
 function BackgroundRows({ items, className = "" }) {
   return (
-    <ul className={`lg-rows ${className}`}>
+    <ul className={`rows ${className}`}>
       {items.map(({ date_title, name, place_name, location }) => (
         <li key={`${date_title}-${name}`}>
-          <span className="lg-background-date">{date_title}</span>
+          <span className="background-date">{date_title}</span>
           <div>
             {name}
             <p className="eyebrow">
@@ -41,9 +41,9 @@ const BackgroundSummary = ({ animate }) => {
 
   if (!animate) {
     return (
-      <div className="lg-courses">
+      <div className="courses">
         {BG_PANELS.map((p) => (
-          <div key={p.label} className="lg-background-block">
+          <div key={p.label} className="background-block">
             <p className="eyebrow">{p.label}</p>
             <BackgroundRows items={p.items} />
           </div>
@@ -54,7 +54,7 @@ const BackgroundSummary = ({ animate }) => {
 
   return (
     <div
-      className="lg-courses"
+      className="courses"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
@@ -62,7 +62,7 @@ const BackgroundSummary = ({ animate }) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setIsPaused(false);
       }}
     >
-      <div className="lg-background-tabs">
+      <div className="background-tabs">
         {BG_PANELS.map(({ label }, index) => (
           <button
             key={label}
@@ -75,7 +75,7 @@ const BackgroundSummary = ({ animate }) => {
           </button>
         ))}
       </div>
-      <div className="lg-background-stage" aria-live="polite">
+      <div className="background-stage" aria-live="polite">
         {BG_PANELS.map((p, i) => (
           <BackgroundRows key={p.label} items={p.items} className={i === activePanel ? "is-shown" : undefined} />
         ))}

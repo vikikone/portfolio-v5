@@ -32,7 +32,7 @@ export default function Logo({ motion = true }) {
       <span className="logo-slash" />
 
       <span className="logo-reveal">
-        <span className="lg-header logo-name">
+        <span className="header logo-name">
           Viktoriia Beloborodova
         </span>
       </span>
