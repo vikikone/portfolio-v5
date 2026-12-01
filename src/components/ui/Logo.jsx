@@ -1,4 +1,3 @@
-import "@/app.css";
 import "@/styles/logo.css";
 import { useEffect, useState } from "react";
 
