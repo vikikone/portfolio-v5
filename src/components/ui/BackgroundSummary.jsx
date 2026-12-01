@@ -12,7 +12,7 @@ function BackgroundRows({ items, className = "" }) {
   return (
     <ul className={`rows ${className}`}>
       {items.map((item) => {
-        const { date_title, name, place_name, place_description, location } = item;
+        const { date_title, name, place_name, place_description, location, link } = item;
 
         return (
           <li key={`${date_title}-${name}`}>
@@ -20,7 +20,7 @@ function BackgroundRows({ items, className = "" }) {
             <div>
               {name}
               <p className="eyebrow">
-                <Tooltip content={place_description}>
+                <Tooltip content={place_description} link={link}>
                   {place_name}
                 </Tooltip>
                 {" · "}{location}

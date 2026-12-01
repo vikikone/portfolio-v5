@@ -7,7 +7,7 @@ export const EDUCATION = [
     place_description: "Metropolia University of Applied Sciences is a Finnish university of applied sciences that offers a wide range of degree programs in various fields, including technology, business, health care, and culture.",
     location: "Helsinki, Finland",
     image_src: "/metropolia_logo.svg",
-    link: "https://www.metropolia.fi/en/academics/degree-programmes-in-finnish/information-and-communication-technology",
+    link: "https://www.metropolia.fi/en/",
     width: 129.2,
     height: 29.37,
     job_tasks: [
@@ -23,7 +23,7 @@ export const EDUCATION = [
     place_description: "KEUDA is a Finnish vocational education provider that offers a range of programs in information and communication technology.",
     location: "Kerava, Finland",
     image_src: "/keuda-logo.jpg",
-    link: "https://www.keuda.fi/koulutukset/tieto-ja-viestintatekniikan-perustutkinto/",
+    link: "https://www.keuda.fi/",
     width: 129.2,
     height: 29.37,
     job_tasks: [
