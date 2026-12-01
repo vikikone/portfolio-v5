@@ -1,6 +1,7 @@
 import { EDUCATION } from "@/data/education";
 import { EXPERIENCE } from "@/data/experience";
 import { useEffect, useState } from "react";
+import Tooltip from "./Tooltip";
 
 const BG_PANELS = [
   { label: "Education", items: EDUCATION },
@@ -10,17 +11,24 @@ const BG_PANELS = [
 function BackgroundRows({ items, className = "" }) {
   return (
     <ul className={`rows ${className}`}>
-      {items.map(({ date_title, name, place_name, location }) => (
-        <li key={`${date_title}-${name}`}>
-          <span className="background-date">{date_title}</span>
-          <div>
-            {name}
-            <p className="eyebrow">
-              {place_name} · {location}
-            </p>
-          </div>
-        </li>
-      ))}
+      {items.map((item) => {
+        const { date_title, name, place_name, place_description, location } = item;
+
+        return (
+          <li key={`${date_title}-${name}`}>
+            <span className="background-date">{date_title}</span>
+            <div>
+              {name}
+              <p className="eyebrow">
+                <Tooltip content={place_description}>
+                  {place_name}
+                </Tooltip>
+                {" · "}{location}
+              </p>
+            </div>
+          </li>
+        );
+      })}
     </ul>
   );
 }
