@@ -16,7 +16,7 @@ const Contact = () => {
   }, [status]);
 
   return (
-    <Section id="contact" index={4} title="Let's talk">
+    <Section id="contact" index={3} title="Let's talk">
       <p className="contact-blurb">{PROFILE.contact_blurb}</p>
       <div className="contact-email">
         <span className="contact-email-text">{PROFILE.email}</span>

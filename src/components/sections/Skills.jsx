@@ -4,7 +4,7 @@ import Tooltip from "../ui/Tooltip"
 
 const Skills = () => {
   return (
-    <Section id="skills" index={3} title="Tools I work with">
+    <Section id="skills" index={2} title="Tools I work with">
       <dl className="skills">
         {SKILLS.map((g) => (
           <div key={g.category}>

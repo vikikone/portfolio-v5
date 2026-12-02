@@ -10,7 +10,7 @@ const Projects = () => {
   const active = useActiveSection(PROJECT_ANCHORS, 0.4) ?? PROJECT_ANCHORS[0];
 
   return (
-    <Section id="projects" index={2} title="Selected work">
+    <Section id="projects" index={1} title="Selected work">
       <div className="projects">
         <nav className="proj-index" aria-label="Projects">
           <p className="eyebrow">Index</p>
