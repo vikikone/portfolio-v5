@@ -10,6 +10,29 @@ import Logo from '../ui/Logo';
 const SECTION_IDS = NAV_LINKS.map(({ id }) => id);
 const EMPTY_SECTION_IDS = [];
 
+const DisplayControls = ({ theme, setTheme, motion, setMotion }) => (
+  <>
+    <button
+      className="tool"
+      onClick={() => setMotion((prev) => !prev)}
+      aria-label={motion ? "Turn off animations" : "Turn on animations"}
+      aria-pressed={motion}
+      title={motion ? "Turn off animations" : "Turn on animations"}
+    >
+      <Icon d={motion ? ICONS.pause : ICONS.play} />
+    </button>
+
+    <button
+      className="tool"
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+      title={theme === "dark" ? "Light theme" : "Dark theme"}
+    >
+      <Icon d={theme === "dark" ? ICONS.sun : ICONS.moon} />
+    </button>
+  </>
+);
+
 const Header = ({ theme, setTheme, motion, setMotion }) => {
   const isScrolled = useScrolled();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -18,56 +41,44 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
   const logoMotion = isPortfoliosPage ? false : motion;
 
   return (
-    <header className={`nav${isScrolled ? " is-scrolled" : ""}`}>
-      <div className="container nav-inner">
-        <Logo motion={logoMotion} />
-        <button
-          className="menu"
-          aria-expanded={isMenuOpen}
-          aria-controls="links"
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-        >
-          {isMenuOpen ? "Close" : "Menu"}
-        </button>
-        <nav id="links" className={`links${isMenuOpen ? " is-open" : ""}`} aria-label="Primary">
-          {NAV_LINKS.map(({ id, label }, index) => (
-            <a
-              key={id}
-              href={isPortfoliosPage ? `/#${id}` : `#${id}`}
-              className={activeSection === id ? "is-active" : undefined}
-              aria-current={
-                activeSection === id ? "location" : undefined
-              }
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <span className="links-num">{pad(index)}</span>
-              {label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="tools">
+    <>
+      <header className={`nav${isScrolled ? " is-scrolled" : ""}`}>
+        <div className="container nav-inner">
+          <Logo motion={logoMotion} />
           <button
-            className="tool"
-            onClick={() => setMotion((prev) => !prev)}
-            aria-label={motion ? "Turn off animations" : "Turn on animations"}
-            aria-pressed={motion}
-            title={motion ? "Turn off animations" : "Turn on animations"}
+            className="menu"
+            aria-expanded={isMenuOpen}
+            aria-controls="links"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
           >
-            <Icon d={motion ? ICONS.pause : ICONS.play} />
+            {isMenuOpen ? "Close" : "Menu"}
           </button>
-
-          <button
-            className="tool"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            title={theme === "dark" ? "Light theme" : "Dark theme"}
-          >
-            <Icon d={theme === "dark" ? ICONS.sun : ICONS.moon} />
-          </button>
+          <div className="tools" role="group" aria-label="Display controls">
+            <DisplayControls theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
+          </div>
+          <nav id="links" className={`links${isMenuOpen ? " is-open" : ""}`} aria-label="Primary">
+            {NAV_LINKS.map(({ id, label }, index) => (
+              <a
+                key={id}
+                href={isPortfoliosPage ? `/#${id}` : `#${id}`}
+                className={activeSection === id ? "is-active" : undefined}
+                aria-current={
+                  activeSection === id ? "location" : undefined
+                }
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="links-num">{pad(index)}</span>
+                {label}
+              </a>
+            ))}
+          </nav>
         </div>
+      </header>
+
+      <div className="display-tab" role="group" aria-label="Display controls">
+        <DisplayControls theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
       </div>
-    </header>
+    </>
   )
 }
 
