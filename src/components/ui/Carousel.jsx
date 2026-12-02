@@ -1,4 +1,5 @@
 import { useCarousel } from "@/hooks/useCarousel";
+import { useScrollLock } from "@/hooks/useScrollLock";
 import "@/styles/carousel.css";
 import { useEffect, useRef, useState } from "react";
 
@@ -16,6 +17,8 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
   const dialogRef = useRef(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const many = images.length > 1;
+
+  useScrollLock(lightboxIndex !== null);
 
   useEffect(() => {
     const dialog = dialogRef.current;

@@ -1,4 +1,5 @@
 import { PORTFOLIO_VERSIONS } from "@/data/portfolios";
+import { useScrollLock } from "@/hooks/useScrollLock";
 import { useEffect, useRef, useState } from "react";
 import Section from "../layout/Section";
 import LinkButton from "../ui/LinkButton";
@@ -7,6 +8,8 @@ import ProjectLinks from "../ui/ProjectLinks";
 const Portfolios = () => {
   const dialogRef = useRef(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  useScrollLock(lightboxIndex !== null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
