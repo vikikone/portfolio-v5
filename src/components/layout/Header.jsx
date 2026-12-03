@@ -11,7 +11,7 @@ const SECTION_IDS = NAV_LINKS.map(({ id }) => id);
 const EMPTY_SECTION_IDS = [];
 
 const DisplayControls = ({ theme, setTheme, motion, setMotion }) => (
-  <>
+  <div className="display-controls">
     <button
       className="tool"
       onClick={() => setMotion((prev) => !prev)}
@@ -30,7 +30,7 @@ const DisplayControls = ({ theme, setTheme, motion, setMotion }) => (
     >
       <Icon d={theme === "dark" ? ICONS.sun : ICONS.moon} />
     </button>
-  </>
+  </div>
 );
 
 const Header = ({ theme, setTheme, motion, setMotion }) => {
@@ -53,7 +53,7 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
           >
             {isMenuOpen ? "Close" : "Menu"}
           </button>
-          <div className="tools" role="group" aria-label="Display controls">
+          <div className="display-tools" role="group" aria-label="Display controls">
             <DisplayControls theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
           </div>
           <nav id="links" className={`links${isMenuOpen ? " is-open" : ""}`} aria-label="Primary">
@@ -76,6 +76,9 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
       </header>
 
       <div className="display-tab" role="group" aria-label="Display controls">
+        <span className="display-tab-hint" aria-hidden="true">
+          <Icon d={ICONS.chevronLeft} className="display-tab-hint" aria-hidden="true" />
+        </span>
         <DisplayControls theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
       </div>
     </>
