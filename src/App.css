@@ -156,7 +156,7 @@
 }
 
 .display-tab:hover,
-.display-tab:focus-within {
+.display-tab:has(.tool:focus-visible) {
   transform: translate(0, -50%);
 }
 
