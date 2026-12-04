@@ -145,14 +145,13 @@
   flex-direction: row;
   align-items: center;
   gap: 0.2rem;
-  padding: 0.45rem 0.45rem 0.45rem 0.25rem;
+  padding: 0.45rem 0.45rem 0.45rem 0.2rem;
   background: var(--nav-bg);
   backdrop-filter: blur(10px);
   border: 1px solid var(--rule);
   border-right: 0;
   border-radius: 0.75rem 0 0 0.75rem;
-  box-shadow: -4px 4px 14px rgba(0, 0, 0, 0.1);
-  transform: translate(calc(100% - 1.3rem), -50%);
+  transform: translate(calc(100% - 1.2rem), -50%);
   transition: transform var(--transition-base);
 }
 
