@@ -10,7 +10,7 @@ import Logo from '../ui/Logo';
 const SECTION_IDS = NAV_LINKS.map(({ id }) => id);
 const EMPTY_SECTION_IDS = [];
 
-const DisplayControls = ({ theme, setTheme, motion, setMotion }) => (
+export const DisplayControls = ({ theme, setTheme, motion, setMotion }) => (
   <div className="display-controls">
     <button
       className="tool"
@@ -30,6 +30,15 @@ const DisplayControls = ({ theme, setTheme, motion, setMotion }) => (
     >
       <Icon d={theme === "dark" ? ICONS.sun : ICONS.moon} />
     </button>
+  </div>
+);
+
+export const DisplayTab = ({ theme, setTheme, motion, setMotion }) => (
+  <div className="display-tab" role="group" aria-label="Display controls">
+    <span className="display-tab-hint" aria-hidden="true">
+      <Icon d={ICONS.chevronLeft} className="display-tab-hint" aria-hidden="true" />
+    </span>
+    <DisplayControls theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
   </div>
 );
 
@@ -75,12 +84,7 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
         </div>
       </header>
 
-      <div className="display-tab" role="group" aria-label="Display controls">
-        <span className="display-tab-hint" aria-hidden="true">
-          <Icon d={ICONS.chevronLeft} className="display-tab-hint" aria-hidden="true" />
-        </span>
-        <DisplayControls theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
-      </div>
+      <DisplayTab theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
     </>
   )
 }

@@ -668,6 +668,54 @@
   max-width: 60ch;
 }
 
+/* ---------- Not found ---------- */
+.not-found {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: clamp(2rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3rem);
+}
+
+.lg main.not-found {
+  text-shadow: none;
+}
+
+.not-found-content {
+  width: min(100%, 48rem);
+}
+
+.not-found-content .eyebrow {
+  color: var(--green);
+}
+
+.not-found-code {
+  margin: 0 0 0.25rem;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: clamp(5rem, 18vw, 10rem);
+  font-weight: 500;
+  letter-spacing: -0.1em;
+  line-height: 0.9;
+}
+
+.not-found h1 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1;
+}
+
+.not-found-copy {
+  max-width: 42ch;
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.not-found .actions {
+  margin-top: 1.75rem;
+}
+
 /* ---------- Portfolios ---------- */
 .portfolio-links {
   display: flex;

@@ -1,6 +1,7 @@
 import '@/App.css';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
+import { DisplayTab } from '@/components/layout/Header';
 import About from '@/components/sections/About';
 import Contact from '@/components/sections/Contact';
 import Hero from '@/components/sections/Hero';
@@ -21,18 +22,36 @@ function App() {
   const [theme, setTheme] = usePersistentState("theme", getSystemTheme);
   const [motion, setMotion] = usePersistentState("motion", () => !prefersReducedMotion());
   const palettes = theme === "dark" ? DARK_PALETTES : LIGHT_PALETTES;
-  const isPortfoliosPage = window.location.pathname.replace(/\/+$/, "") === "/portfolios";
+  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+  const isPortfoliosPage = pathname === "/portfolios";
+  const isNotFound = pathname !== "/" && !isPortfoliosPage;
   useBodyBackground(palettes[0].bg);
   useEffect(() => {
     setGround(palettes[0].bg);
   }, [palettes, motion]);
-  useHashScroll(!isPortfoliosPage);
+  useHashScroll(!isPortfoliosPage && !isNotFound);
 
   return (
     <div className="lg" data-theme={theme}>
       {motion && <WaveField palettes={palettes} additive={theme === "dark"} onGround={setGround} />}
-      <Header theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
-      {isPortfoliosPage ? (
+      {!isNotFound && <Header theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />}
+      {isNotFound && <DisplayTab theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />}
+      {isNotFound ? (
+        <main className="not-found">
+          <div className="not-found-content">
+            <p className="eyebrow">Page not found</p>
+            <p className="not-found-code" aria-hidden="true">404</p>
+            <h1>This page is off the map.</h1>
+            <p className="not-found-copy">
+              The link may be outdated, or the page may have moved. Let’s get you back on track.
+            </p>
+            <div className="actions">
+              <a className="btn btn-primary" href="/">Back to home</a>
+              <a className="btn" href="/portfolios">Browse portfolio archive</a>
+            </div>
+          </div>
+        </main>
+      ) : isPortfoliosPage ? (
         <main>
           <Portfolios />
         </main>
@@ -45,7 +64,7 @@ function App() {
           <Contact />
         </main>
       )}
-      <Footer />
+      {!isNotFound && <Footer />}
     </div>
   )
 }

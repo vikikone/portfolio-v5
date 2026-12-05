@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <title>Page not found · Viktoriia Beloborodova</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f5f1e8;
+        --ink: #1c1b18;
+        --ink-2: #3a362f;
+        --muted: #625c4c;
+        --green: #1d5b43;
+        --rule: #d8cfbb;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: system-ui, sans-serif;
+        --mono: ui-monospace, monospace;
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #121815;
+        --ink: #ece6d8;
+        --ink-2: #ddd6c6;
+        --muted: #aba495;
+        --green: #6cc39a;
+        --rule: #2f3833;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        padding: clamp(2rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3rem);
+        place-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 75% 55%, rgb(108 195 154 / 14%), transparent 48%),
+          radial-gradient(ellipse at 10% 12%, rgb(140 147 232 / 10%), transparent 42%),
+          var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+      }
+
+      body::before {
+        position: fixed;
+        top: 4%;
+        right: -12rem;
+        width: min(66vw, 48rem);
+        aspect-ratio: 1;
+        border: 1px solid rgb(29 91 67 / 16%);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 3rem rgb(29 91 67 / 4%),
+          0 0 0 6rem rgb(29 91 67 / 4%),
+          0 0 0 9rem rgb(29 91 67 / 3%);
+        content: "";
+        pointer-events: none;
+      }
+
+      body[data-motion="on"]::before {
+        animation: drift 24s ease-in-out infinite alternate;
+      }
+
+      @keyframes drift {
+        to { transform: translate(-2rem, 1.5rem) scale(1.04); }
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 48rem);
+      }
+
+      .eyebrow {
+        margin: 0 0 1.2rem;
+        color: var(--green);
+        font: 0.72rem var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .code {
+        margin: 0 0 0.25rem;
+        color: var(--green);
+        font: 500 clamp(5rem, 18vw, 10rem)/0.9 var(--mono);
+        letter-spacing: -0.1em;
+      }
+
+      h1 {
+        margin: 1.5rem 0 0.75rem;
+        font: 500 clamp(2.5rem, 7vw, 5rem)/1 var(--serif);
+        letter-spacing: -0.015em;
+      }
+
+      .copy {
+        max-width: 42ch;
+        color: var(--ink-2);
+        font: clamp(1.1rem, 2.5vw, 1.35rem)/1.5 var(--serif);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.75rem;
+      }
+
+      .display-tab {
+        position: fixed;
+        top: 50%;
+        right: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+        padding: 0.45rem 0.45rem 0.45rem 0.2rem;
+        border: 1px solid var(--rule);
+        border-right: 0;
+        border-radius: 0.75rem 0 0 0.75rem;
+        background: color-mix(in srgb, var(--paper) 86%, transparent);
+        backdrop-filter: blur(10px);
+        transform: translate(calc(100% - 1.2rem), -50%);
+        transition: transform 200ms ease;
+      }
+
+      .display-tab:hover,
+      .display-tab:focus-within { transform: translate(0, -50%); }
+
+      .display-tab-hint { color: var(--ink); pointer-events: none; }
+      .display-tab-hint svg { width: 12px; height: 12px; }
+      .display-controls { display: flex; flex-direction: column; gap: 0.4rem; }
+
+      .tool {
+        display: grid;
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0;
+        place-items: center;
+        border: 1px solid var(--rule);
+        border-radius: 0.4rem;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .tool:hover { border-color: var(--ink); }
+      .tool:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .tool svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+      @media (max-width: 960px), (hover: none), (pointer: coarse) {
+        .display-controls { flex-direction: row; }
+        .display-tab { transform: translate(0, -50%); }
+      }
+
+      a {
+        display: inline-flex;
+        min-height: 2.75rem;
+        align-items: center;
+        padding: 0.65rem 1rem;
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: background 150ms ease, color 150ms ease;
+      }
+
+      a.primary {
+        border-color: var(--green);
+        background: var(--green);
+        color: #fff;
+      }
+
+      a:hover, a:focus-visible {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      a.primary:hover, a.primary:focus-visible {
+        border-color: #144431;
+        background: #144431;
+        color: #fff;
+      }
+
+      a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <div class="display-tab" role="group" aria-label="Display controls">
+      <span class="display-tab-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </span>
+      <div class="display-controls">
+        <button class="tool" id="motion-toggle" type="button" aria-pressed="false" title="Turn off animations">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+          <span class="sr-only">Turn off animations</span>
+        </button>
+        <button class="tool" id="theme-toggle" type="button" title="Switch to dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+          <span class="sr-only">Switch to dark theme</span>
+        </button>
+      </div>
+    </div>
+    <main>
+      <p class="eyebrow">404 · Page not found</p>
+      <p class="code" aria-hidden="true">404</p>
+      <h1>This page is off the map.</h1>
+      <p class="copy">
+        The link may be outdated, or the page may have moved. Let’s get you back on track.
+      </p>
+      <nav class="actions" aria-label="Helpful links">
+        <a class="primary" href="/">Back to home</a>
+        <a href="/portfolios">Browse portfolio archive</a>
+      </nav>
+    </main>
+    <script>
+      const readSetting = (key, fallback) => {
+        try {
+          const value = localStorage.getItem(key);
+          return value === null ? fallback : JSON.parse(value);
+        } catch {
+          return fallback;
+        }
+      };
+
+      const writeSetting = (key, value) => {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          // Keep the control usable for this page view if storage is unavailable.
+        }
+      };
+
+      const motionToggle = document.getElementById("motion-toggle");
+      const themeToggle = document.getElementById("theme-toggle");
+      const motionIcon = motionToggle.querySelector("path");
+      const themeIcon = themeToggle.querySelector("path");
+      let motion = readSetting("motion", !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      let theme = readSetting("theme", window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+      const applyMotion = () => {
+        document.body.dataset.motion = motion ? "on" : "off";
+        motionToggle.setAttribute("aria-pressed", String(motion));
+        motionToggle.title = motion ? "Turn off animations" : "Turn on animations";
+        motionToggle.querySelector(".sr-only").textContent = motionToggle.title;
+        motionIcon.setAttribute("d", motion ? "M9 5v14M15 5v14" : "M8 5l11 7-11 7V5Z");
+      };
+
+      const applyTheme = () => {
+        document.documentElement.dataset.theme = theme;
+        const nextTheme = theme === "dark" ? "light" : "dark";
+        themeToggle.title = `Switch to ${nextTheme} theme`;
+        themeToggle.querySelector(".sr-only").textContent = themeToggle.title;
+        themeIcon.setAttribute("d", theme === "dark"
+          ? "M12 4V2M12 22v-2M4 12H2M22 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"
+          : "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z");
+      };
+
+      applyMotion();
+      applyTheme();
+
+      motionToggle.addEventListener("click", () => {
+        motion = !motion;
+        writeSetting("motion", motion);
+        applyMotion();
+      });
+
+      themeToggle.addEventListener("click", () => {
+        theme = theme === "dark" ? "light" : "dark";
+        writeSetting("theme", theme);
+        applyTheme();
+      });
+    </script>
+  </body>
+</html>
