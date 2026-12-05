@@ -1,7 +1,7 @@
 import "@/styles/logo.css";
 import { useEffect, useState } from "react";
 
-export default function Logo({ motion = true }) {
+export default function Logo({ motion = true, theme = "dark" }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -28,7 +28,12 @@ export default function Logo({ motion = true }) {
       aria-label="Back to home"
       className={`logo ${!motion ? "logo--static" : scrolled ? "logo--active" : ""}`}
     >
-      <span className="logo-slash" />
+      <img
+        className="logo-mark"
+        src={`${import.meta.env.BASE_URL}${theme === "light" ? "logo-light.svg" : "favicon.svg"}`}
+        alt=""
+        aria-hidden="true"
+      />
 
       <span className="logo-reveal">
         <span className="header logo-name">

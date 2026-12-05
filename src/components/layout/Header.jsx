@@ -44,7 +44,7 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
     <>
       <header className={`nav${isScrolled ? " is-scrolled" : ""}`}>
         <div className="container nav-inner">
-          <Logo motion={logoMotion} />
+          <Logo motion={logoMotion} theme={theme} />
           <button
             className="menu"
             aria-expanded={isMenuOpen}
