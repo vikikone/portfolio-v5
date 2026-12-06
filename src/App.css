@@ -493,6 +493,18 @@
   padding-left: 6rem;
 }
 
+.about-link {
+  display: inline-block;
+  margin-top: 0.25rem;
+  border-bottom: 1px solid var(--rule);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.lg .about-link:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+
 .prose p {
   color: var(--ink-2);
   line-height: 1.75;
