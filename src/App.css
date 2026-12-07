@@ -493,16 +493,27 @@
   padding-left: 6rem;
 }
 
-.about-link {
-  display: inline-block;
-  margin-top: 0.25rem;
-  border-bottom: 1px solid var(--rule);
-  transition: color 150ms ease, border-color 150ms ease;
+.lg .about-title-link {
+  display: inline-flex;
+  margin-left: 0.35em;
+  color: var(--muted);
+  transition: color 150ms ease;
 }
 
-.lg .about-link:hover {
-  color: var(--green);
-  border-color: var(--green);
+.about-title-link svg {
+  display: block;
+  width: 0.55em;
+  height: 0.55em;
+}
+
+.lg .about-title-link:hover,
+.lg .about-title-link:focus-visible {
+  color: var(--ink);
+}
+
+.lg .about-title-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 .prose p {
