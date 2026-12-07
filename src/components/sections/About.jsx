@@ -13,7 +13,7 @@ const About = ({ motion }) => {
         <>
           Background
           <a
-            className="about-title-link"
+            className="section-title-link"
             href={PROFILE.linkedin}
             target="_blank"
             rel="noopener noreferrer"

@@ -493,25 +493,25 @@
   padding-left: 6rem;
 }
 
-.lg .about-title-link {
+.lg .section-title-link {
   display: inline-flex;
   margin-left: 0.35em;
   color: var(--muted);
   transition: color 150ms ease;
 }
 
-.about-title-link svg {
+.section-title-link svg {
   display: block;
   width: 0.55em;
   height: 0.55em;
 }
 
-.lg .about-title-link:hover,
-.lg .about-title-link:focus-visible {
+.lg .section-title-link:hover,
+.lg .section-title-link:focus-visible {
   color: var(--ink);
 }
 
-.lg .about-title-link:focus-visible {
+.lg .section-title-link:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
