@@ -98,6 +98,9 @@ export const PROJECTS = [
       "Deployed the site on Vercel."
     ],
     images: ["/projects/tennis-club-1.png", "/projects/tennis-club-2.png", "/projects/tennis-club-3.png"],
-    stack: [{ layer: "Client", items: ["React", "TypeScript", "TailwindCSS"] },]
+    stack: [
+      { layer: "Client", items: ["React", "TypeScript", "TailwindCSS"] },
+      { layer: "Deploy", items: ["Vercel"] }
+    ]
   }
 ];
