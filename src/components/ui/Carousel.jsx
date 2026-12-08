@@ -43,11 +43,6 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
       role="region"
       aria-roledescription="carousel"
       aria-label={`${title} screenshots`}
-      tabIndex={0}
-      onKeyDown={(event) => {
-        if (event.key === "ArrowLeft") prev();
-        if (event.key === "ArrowRight") next();
-      }}
       {...holdHandlers}
     >
       <div className="car-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
