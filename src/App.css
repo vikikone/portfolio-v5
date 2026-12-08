@@ -65,6 +65,33 @@
   text-shadow: none;
 }
 
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--green);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  transform: translateY(-180%);
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+main:focus {
+  outline: none;
+}
+
+.lg :where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
 .lg a,
 .lg a:hover {
   color: inherit;
@@ -416,6 +443,9 @@
   min-height: 0;
   align-self: start;
   overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: zoom-in;
 }
 

@@ -3,7 +3,7 @@ import { NAV_LINKS } from '@/data/navigation';
 import { pad } from '@/hooks/pad';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useScrolled } from '@/hooks/useScrolled';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Icon from '../ui/Icon';
 import Logo from '../ui/Logo';
 
@@ -45,9 +45,22 @@ export const DisplayTab = ({ theme, setTheme, motion, setMotion }) => (
 const Header = ({ theme, setTheme, motion, setMotion }) => {
   const isScrolled = useScrolled();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
   const isPortfoliosPage = window.location.pathname.replace(/\/+$/, "") === "/portfolios";
   const activeSection = useActiveSection(isPortfoliosPage ? EMPTY_SECTION_IDS : SECTION_IDS);
   const logoMotion = isPortfoliosPage ? false : motion;
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [isMenuOpen]);
 
   return (
     <>
@@ -55,6 +68,8 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
         <div className="container nav-inner">
           <Logo motion={logoMotion} theme={theme} />
           <button
+            ref={menuButtonRef}
+            type="button"
             className="menu"
             aria-expanded={isMenuOpen}
             aria-controls="links"

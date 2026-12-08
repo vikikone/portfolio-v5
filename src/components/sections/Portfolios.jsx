@@ -22,9 +22,14 @@ const Portfolios = () => {
       <div className="skills">
         {PORTFOLIO_VERSIONS.map((version, i) => (
           <article className="portfolio-card" key={version.id}>
-            <div className={`portfolio-preview`}>
-              <img src={version.image} alt={`Preview of ${version.title}`} onClick={() => setLightboxIndex(i)} />
-            </div>
+            <button
+              type="button"
+              className="portfolio-preview"
+              aria-label={`Enlarge preview of ${version.title}`}
+              onClick={() => setLightboxIndex(i)}
+            >
+              <img src={version.image} alt={`Preview of ${version.title}`} />
+            </button>
             <div className="portfolio-content">
               <div className="portfolio-meta">
                 <span>{version.label}</span>

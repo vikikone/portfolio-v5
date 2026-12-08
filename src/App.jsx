@@ -33,11 +33,12 @@ function App() {
 
   return (
     <div className="lg" data-theme={theme}>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       {motion && <WaveField palettes={palettes} additive={theme === "dark"} onGround={setGround} />}
       {!isNotFound && <Header theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />}
       {isNotFound && <DisplayTab theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />}
       {isNotFound ? (
-        <main className="not-found">
+        <main id="main-content" className="not-found" tabIndex="-1">
           <div className="not-found-content">
             <p className="eyebrow">Page not found</p>
             <p className="not-found-code" aria-hidden="true">404</p>
@@ -52,11 +53,11 @@ function App() {
           </div>
         </main>
       ) : isPortfoliosPage ? (
-        <main>
+        <main id="main-content" tabIndex="-1">
           <Portfolios />
         </main>
       ) : (
-        <main>
+        <main id="main-content" tabIndex="-1">
           <Hero />
           <About motion={motion} />
           <Projects />
