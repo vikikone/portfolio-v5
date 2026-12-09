@@ -16,6 +16,12 @@
   flex-shrink: 0;
   display: block;
   object-fit: contain;
+  transform-origin: left center;
+  transition: transform 1s ease-in-out;
+}
+
+.logo--active .logo-mark {
+  transform: scale(0.75);
 }
 
 .logo--active .logo-name {
