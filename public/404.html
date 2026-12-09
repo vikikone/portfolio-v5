@@ -12,10 +12,13 @@
       :root {
         color-scheme: light;
         --paper: #f5f1e8;
+        --paper-2: #ebe5d6;
         --ink: #1c1b18;
         --ink-2: #3a362f;
         --muted: #625c4c;
         --green: #1d5b43;
+        --green-2: #144431;
+        --on-green: #fff;
         --rule: #d8cfbb;
         --serif: Georgia, "Times New Roman", serif;
         --sans: system-ui, sans-serif;
@@ -25,10 +28,13 @@
       :root[data-theme="dark"] {
         color-scheme: dark;
         --paper: #121815;
+        --paper-2: #1c231f;
         --ink: #ece6d8;
         --ink-2: #ddd6c6;
         --muted: #aba495;
         --green: #6cc39a;
+        --green-2: #8fd4b2;
+        --on-green: #111111;
         --rule: #2f3833;
       }
 
@@ -166,28 +172,29 @@
         min-height: 2.75rem;
         align-items: center;
         padding: 0.65rem 1rem;
-        border: 1px solid var(--ink);
+        border: 1px solid color-mix(in srgb, var(--ink) 34%, var(--paper));
+        border-radius: 0.3rem;
+        background: var(--paper);
         color: var(--ink);
         font-size: 0.9rem;
         text-decoration: none;
-        transition: background 150ms ease, color 150ms ease;
+        transition: background 150ms ease, border-color 150ms ease;
       }
 
       a.primary {
         border-color: var(--green);
         background: var(--green);
-        color: #fff;
+        color: var(--on-green);
       }
 
       a:hover, a:focus-visible {
-        background: var(--ink);
-        color: var(--paper);
+        border-color: var(--ink);
+        background: var(--paper-2);
       }
 
       a.primary:hover, a.primary:focus-visible {
-        border-color: #144431;
-        background: #144431;
-        color: #fff;
+        border-color: var(--green-2);
+        background: var(--green-2);
       }
 
       a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
