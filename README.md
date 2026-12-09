@@ -25,7 +25,7 @@ My personal portfolio website showcasing my background, experience, technical sk
 
 ## Project Architecture
 
-The site is a React single-page application built with Vite. `src/main.jsx` mounts the app, and `src/App.jsx` selects the main portfolio, archive (`/portfolios`), or not-found view based on the pathname. `public/404.html` provides a standalone custom error page for static hosts that serve a 404 document directly.
+The site is a React single-page application built with Vite. `src/main.jsx` mounts the app, and `src/App.jsx` selects the main portfolio, archive (`/portfolios`), or not-found view based on the pathname. If a host routes unknown paths to `index.html`, the app renders its React not-found view. `public/404.html` is a standalone fallback for hosts that serve a 404 document directly, before the React app can load.
 
 The 404 page includes home and archive links, plus the slide-out theme and animation controls. The static page uses the same saved theme and motion preferences as the app.
 
