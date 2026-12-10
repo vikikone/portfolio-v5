@@ -1,3 +1,5 @@
+import { PROJECTS_FI } from "@/data/content-fi";
+import { useLanguage } from "@/localization";
 import { ICONS } from "@/data/icons";
 import { PROJECTS } from "@/data/projects";
 import { PROFILE } from "@/data/profile";
@@ -9,6 +11,8 @@ import CaseStudy from "../ui/CaseStudy";
 const PROJECT_ANCHORS = PROJECTS.map((p) => `project-${p.id}`);
 
 const Projects = () => {
+  const { language, t } = useLanguage();
+  const projects = language === "fi" ? PROJECTS.map((project) => ({ ...project, ...PROJECTS_FI[project.id] })) : PROJECTS;
   const active = useActiveSection(PROJECT_ANCHORS, 0.4) ?? PROJECT_ANCHORS[0];
 
   return (
@@ -17,13 +21,13 @@ const Projects = () => {
       index={1}
       title={(
         <>
-          Selected work
+          {t("Selected work")}
           <a
             className="section-title-link"
             href={PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub profile"
+            aria-label={t("GitHub profile")}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d={ICONS.github} fill="currentColor" />
@@ -33,10 +37,10 @@ const Projects = () => {
       )}
     >
       <div className="projects">
-        <nav className="proj-index" aria-label="Projects">
-          <p className="eyebrow">Index</p>
+        <nav className="proj-index" aria-label={t("Projects")}>
+          <p className="eyebrow">{t("Index")}</p>
           <ol>
-            {PROJECTS.map((p, i) => {
+            {projects.map((p, i) => {
               const anchor = PROJECT_ANCHORS[i];
               return (
                 <li key={p.id}>
@@ -47,7 +51,7 @@ const Projects = () => {
                   >
                     <span className="proj-num">P.{pad(i)}</span>
                     <span className="proj-title">{p.title}</span>
-                    <span className="proj-cat">{p.category}</span>
+                    <span className="proj-cat">{t(p.category)}</span>
                   </a>
                 </li>
               );
@@ -55,7 +59,7 @@ const Projects = () => {
           </ol>
         </nav>
         <div>
-          {PROJECTS.map((p, i) => (
+          {projects.map((p, i) => (
             <CaseStudy key={p.id} project={p} index={i} />
           ))}
         </div>

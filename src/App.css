@@ -197,6 +197,7 @@ main:focus {
   height: 12px;
 }
 
+.display-tab-actions,
 .display-controls {
   display: flex;
   flex-direction: column;
@@ -217,6 +218,10 @@ main:focus {
   transition: border-color 150ms ease;
 }
 
+.language-tool {
+  font: 500 0.8rem var(--mono);
+}
+
 .tool:hover {
   border-color: var(--ink);
 }
@@ -233,11 +238,17 @@ main:focus {
     margin-right: 0.6rem;
   }
 
-  .display-controls {
+  .display-tools .display-controls {
     flex-direction: row;
   }
 
   .display-tab {
+    padding-inline-start: 0.45rem;
+    transform: translate(0, -50%);
+  }
+
+  .display-tab-hint,
+  .display-tab--with-header-controls .display-controls {
     display: none;
   }
 }
@@ -1333,6 +1344,10 @@ main:focus {
 }
 
 @media (max-width: 480px) {
+  .nav-inner .logo-reveal {
+    display: none;
+  }
+
   .figures {
     grid-template-columns: 1fr;
     gap: 0.75rem;

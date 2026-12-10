@@ -1,3 +1,5 @@
+import { HIGHLIGHTS_FI, PROFILE_FI } from "@/data/content-fi";
+import { useLanguage } from "@/localization";
 import { HIGHLIGHTS } from "@/data/highlights"
 import { ICONS } from "@/data/icons"
 import { PROFILE } from "@/data/profile"
@@ -9,19 +11,20 @@ const profiles = [
 ];
 
 const Hero = () => {
+  const { language, t } = useLanguage();
   return (
     <section className="hero" id="top">
       <div className="container hero-grid">
         <div>
-          <p className="eyebrow">{PROFILE.role} · {PROFILE.location}</p>
+          <p className="eyebrow">{t(PROFILE.role)} · {t(PROFILE.location)}</p>
           <h1 className="hero-title">Viktoriia Beloborodova</h1>
-          <p className="hero-lede">I build full-stack software and integrate enterprise systems supporting business operations.</p>
+          <p className="hero-lede">{language === "fi" ? PROFILE_FI.tagline : PROFILE.tagline}</p>
           <div className="actions">
-            <LinkButton href="#projects" label="Selected work" primary />
-            <LinkButton href="#contact" label="Contact me" />
+            <LinkButton href="#projects" label={t("Selected work")} primary />
+            <LinkButton href="#contact" label={t("Contact me")} />
           </div>
           <nav className="hero-socials" aria-labelledby="hero-socials-label">
-            <span id="hero-socials-label">Find me online</span>
+            <span id="hero-socials-label">{t("Find me online")}</span>
             {profiles.map(({ label, href, icon }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -32,9 +35,9 @@ const Hero = () => {
           </nav>
         </div>
         <dl className="ledger">
-          {HIGHLIGHTS.map((h) => (
-            <div key={h.label}>
-              <dt>{h.label}</dt>
+          {(language === "fi" ? HIGHLIGHTS_FI : HIGHLIGHTS).map((h) => (
+            <div key={t(h.label)}>
+              <dt>{t(h.label)}</dt>
               <dd>{h.value}</dd>
             </div>
           ))}

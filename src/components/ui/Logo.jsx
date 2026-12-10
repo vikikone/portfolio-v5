@@ -1,7 +1,9 @@
+import { useLanguage } from "@/localization";
 import "@/styles/logo.css";
 import { useEffect, useState } from "react";
 
 export default function Logo({ motion = true, theme = "dark" }) {
+  const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -25,7 +27,7 @@ export default function Logo({ motion = true, theme = "dark" }) {
   return (
     <a 
       href="/" 
-      aria-label="Back to home"
+      aria-label={t("Back to home")}
       className={`logo ${!motion ? "logo--static" : scrolled ? "logo--active" : ""}`}
     >
       <img

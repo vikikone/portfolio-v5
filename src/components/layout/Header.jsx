@@ -1,3 +1,4 @@
+import { useLanguage } from "@/localization";
 import { ICONS } from '@/data/icons';
 import { NAV_LINKS } from '@/data/navigation';
 import { pad } from '@/hooks/pad';
@@ -10,39 +11,72 @@ import Logo from '../ui/Logo';
 const SECTION_IDS = NAV_LINKS.map(({ id }) => id);
 const EMPTY_SECTION_IDS = [];
 
-export const DisplayControls = ({ theme, setTheme, motion, setMotion }) => (
-  <div className="display-controls">
-    <button
-      className="tool"
-      onClick={() => setMotion((prev) => !prev)}
-      aria-label={motion ? "Turn off animations" : "Turn on animations"}
-      aria-pressed={motion}
-      title={motion ? "Turn off animations" : "Turn on animations"}
-    >
-      <Icon d={motion ? ICONS.pause : ICONS.play} />
-    </button>
+const LanguageButton = () => {
+  const { language, setLanguage } = useLanguage();
+  const nextLanguage = language === "en" ? "fi" : "en";
+  const label = nextLanguage === "fi" ? "Vaihda kieleksi suomi" : "Switch to English";
 
+  return (
     <button
-      className="tool"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      title={theme === "dark" ? "Light theme" : "Dark theme"}
+      type="button"
+      className="tool language-tool"
+      lang={nextLanguage}
+      aria-label={label}
+      title={label}
+      onClick={() => setLanguage(nextLanguage)}
     >
-      <Icon d={theme === "dark" ? ICONS.sun : ICONS.moon} />
+      {nextLanguage.toUpperCase()}
     </button>
-  </div>
-);
+  );
+};
 
-export const DisplayTab = ({ theme, setTheme, motion, setMotion }) => (
-  <div className="display-tab" role="group" aria-label="Display controls">
-    <span className="display-tab-hint" aria-hidden="true">
-      <Icon d={ICONS.chevronLeft} className="display-tab-hint" aria-hidden="true" />
-    </span>
-    <DisplayControls theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
-  </div>
-);
+const DisplayControls = ({ theme, setTheme, motion, setMotion }) => {
+  const { t } = useLanguage();
+  return (
+    <div className="display-controls">
+      <button
+        className="tool"
+        onClick={() => setMotion((prev) => !prev)}
+        aria-label={t(motion ? "Turn off animations" : "Turn on animations")}
+        aria-pressed={motion}
+        title={t(motion ? "Turn off animations" : "Turn on animations")}
+      >
+        <Icon d={motion ? ICONS.pause : ICONS.play} />
+      </button>
+
+      <button
+        className="tool"
+        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
+        title={t(theme === "dark" ? "Light theme" : "Dark theme")}
+      >
+        <Icon d={theme === "dark" ? ICONS.sun : ICONS.moon} />
+      </button>
+    </div>
+  );
+};
+
+export const DisplayTab = ({ theme, setTheme, motion, setMotion, withHeaderControls = false }) => {
+  const { t } = useLanguage();
+  return (
+    <div
+      className={`display-tab${withHeaderControls ? " display-tab--with-header-controls" : ""}`}
+      role="group"
+      aria-label={t("Site settings")}
+    >
+      <span className="display-tab-hint" aria-hidden="true">
+        <Icon d={ICONS.chevronLeft} />
+      </span>
+      <div className="display-tab-actions">
+        <LanguageButton />
+        <DisplayControls theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
+      </div>
+    </div>
+  );
+};
 
 const Header = ({ theme, setTheme, motion, setMotion }) => {
+  const { t } = useLanguage();
   const isScrolled = useScrolled();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -75,12 +109,12 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
             aria-controls="links"
             onClick={() => setIsMenuOpen((prev) => !prev)}
           >
-            {isMenuOpen ? "Close" : "Menu"}
+            {t(isMenuOpen ? "Close" : "Menu")}
           </button>
-          <div className="display-tools" role="group" aria-label="Display controls">
+          <div className="display-tools" role="group" aria-label={t("Display controls")}>
             <DisplayControls theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
           </div>
-          <nav id="links" className={`links${isMenuOpen ? " is-open" : ""}`} aria-label="Primary">
+          <nav id="links" className={`links${isMenuOpen ? " is-open" : ""}`} aria-label={t("Primary")}>
             {NAV_LINKS.map(({ id, label }, index) => (
               <a
                 key={id}
@@ -92,14 +126,14 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 <span className="links-num">{pad(index)}</span>
-                {label}
+                {t(label)}
               </a>
             ))}
           </nav>
         </div>
       </header>
 
-      <DisplayTab theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
+      <DisplayTab theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} withHeaderControls />
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { useLanguage } from "@/localization";
 import { useCarousel } from "@/hooks/useCarousel";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import "@/styles/carousel.css";
@@ -12,6 +13,7 @@ function Chevron({ flip }) {
 }
 
 export default function Carousel({ images, title, thumbs = false, interval = 5000, className = "" }) {
+  const { t } = useLanguage();
   const { ref, index, running, go, next, prev, holdHandlers } = useCarousel(images.length, interval);
   const touchX = useRef(null);
   const dialogRef = useRef(null);
@@ -41,8 +43,8 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
       ref={ref}
       className={`car ${className}`}
       role="region"
-      aria-roledescription="carousel"
-      aria-label={`${title} screenshots`}
+      aria-roledescription={t("carousel")}
+      aria-label={t("screenshots", title)}
       {...holdHandlers}
     >
       <div className="car-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
@@ -53,7 +55,7 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
             className={`car-image-trigger${i === index ? " is-active" : ""}`}
             aria-hidden={i !== index}
             tabIndex={i === index ? 0 : -1}
-            aria-label={`Enlarge ${title} screenshot ${i + 1} of ${images.length}`}
+            aria-label={t("enlargeScreenshot", title, i + 1, images.length)}
             onClick={() => setLightboxIndex(i)}
           >
             <img
@@ -66,10 +68,10 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
         ))}
         {many && (
           <>
-            <button className="car-arrow car-prev" onClick={prev} aria-label="Previous screenshot">
+            <button className="car-arrow car-prev" onClick={prev} aria-label={t("Previous screenshot")}>
               <Chevron flip />
             </button>
-            <button className="car-arrow car-next" onClick={next} aria-label="Next screenshot">
+            <button className="car-arrow car-next" onClick={next} aria-label={t("Next screenshot")}>
               <Chevron />
             </button>
             <div className="car-dots">
@@ -77,7 +79,7 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
                 <button
                   key={src}
                   className={i === index ? "is-active" : undefined}
-                  aria-label={`Show screenshot ${i + 1}`}
+                  aria-label={t("showScreenshot", i + 1)}
                   aria-current={i === index}
                   onClick={() => go(i)}
                 />
@@ -95,7 +97,7 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
             <button
               key={src}
               className={i === index ? "is-active" : undefined}
-              aria-label={`Show screenshot ${i + 1}`}
+              aria-label={t("showScreenshot", i + 1)}
               aria-pressed={i === index}
               onClick={() => go(i)}
             >
@@ -107,7 +109,7 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
       <dialog
         ref={dialogRef}
         className="car-lightbox"
-        aria-label={`${title} screenshot`}
+        aria-label={t("screenshot", title)}
         onClose={() => setLightboxIndex(null)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialogRef.current.close();
@@ -118,14 +120,14 @@ export default function Carousel({ images, title, thumbs = false, interval = 500
             <button
               type="button"
               className="car-lightbox-close"
-              aria-label="Close enlarged screenshot"
+              aria-label={t("Close enlarged screenshot")}
               onClick={() => dialogRef.current.close()}
             >
               <span aria-hidden="true">&times;</span>
             </button>
             <img
               src={images[lightboxIndex]}
-              alt={`${title} screenshot ${lightboxIndex + 1} of ${images.length}`}
+              alt={t("screenshotCount", title, lightboxIndex + 1, images.length)}
             />
           </>
         )}

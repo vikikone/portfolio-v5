@@ -1,3 +1,5 @@
+import { PROFILE_FI } from "@/data/content-fi";
+import { useLanguage } from "@/localization";
 import { ICONS } from '@/data/icons';
 import { PROFILE } from '@/data/profile';
 import "@/index.css";
@@ -7,6 +9,7 @@ import Section from '../layout/Section';
 import LinkButton from '../ui/LinkButton';
 
 const Contact = () => {
+  const { language, t } = useLanguage();
   const [status, setStatus] = useState("idle");
 
   useEffect(() => {
@@ -16,20 +19,20 @@ const Contact = () => {
   }, [status]);
 
   return (
-    <Section id="contact" index={3} title="Let's talk">
-      <p className="contact-blurb">{PROFILE.contact_blurb}</p>
+    <Section id="contact" index={3} title={t("Let's talk")}>
+      <p className="contact-blurb">{language === "fi" ? PROFILE_FI.contactBlurb : PROFILE.contact_blurb}</p>
       <div className="contact-email">
         <span className="contact-email-text">{PROFILE.email}</span>
         <button
           className={`copy-button${status === "copied" ? " is-copied" : ""}`}
-          aria-label={PROFILE.copy_hint[status]}
+          aria-label={t(PROFILE.copy_hint[status])}
           onClick={async () => setStatus((await copyText(PROFILE.email)) ? "copied" : "failed")}
         >
           <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
             <path d={ICONS.copy} />
           </svg>
           <span className="copy-tooltip" role="status">
-            {PROFILE.copy_hint[status]}
+            {t(PROFILE.copy_hint[status])}
           </span>
         </button>
       </div>
@@ -37,7 +40,7 @@ const Contact = () => {
         <LinkButton
           href={`mailto:${PROFILE.email}`}
           icon={ICONS.email}
-          label="Open in email app"
+          label={t("Open in email app")}
           primary
         />
         <LinkButton href={PROFILE.linkedin} icon={ICONS.linkedin} label="LinkedIn" external />

@@ -1,3 +1,5 @@
+import { EDUCATION_FI, EXPERIENCE_FI } from "@/data/content-fi";
+import { useLanguage } from "@/localization";
 import { EDUCATION } from "@/data/education";
 import { EXPERIENCE } from "@/data/experience";
 import { useEffect, useState } from "react";
@@ -15,7 +17,7 @@ function BackgroundRows({ items, className = "" }) {
         const { date_title, name, place_name, place_description, location, link } = item;
 
         return (
-          <li key={`${date_title}-${name}`}>
+          <li key={place_name}>
             <span className="background-date">{date_title}</span>
             <div>
               {name}
@@ -34,6 +36,13 @@ function BackgroundRows({ items, className = "" }) {
 }
 
 const BackgroundSummary = ({ animate }) => {
+  const { language, t } = useLanguage();
+  const panels = language === "fi"
+    ? [
+        { label: "Education", items: EDUCATION.map((item) => ({ ...item, ...EDUCATION_FI[item.place_name] })) },
+        { label: "Experience", items: EXPERIENCE.map((item) => ({ ...item, ...EXPERIENCE_FI[item.place_name] })) },
+      ]
+    : BG_PANELS;
   const [activePanel, setActivePanel] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -50,9 +59,9 @@ const BackgroundSummary = ({ animate }) => {
   if (!animate) {
     return (
       <div className="courses">
-        {BG_PANELS.map((p) => (
+        {panels.map((p) => (
           <div key={p.label} className="background-block">
-            <p className="eyebrow">{p.label}</p>
+            <p className="eyebrow">{t(p.label)}</p>
             <BackgroundRows items={p.items} />
           </div>
         ))}
@@ -71,20 +80,20 @@ const BackgroundSummary = ({ animate }) => {
       }}
     >
       <div className="background-tabs">
-        {BG_PANELS.map(({ label }, index) => (
+        {panels.map(({ label }, index) => (
           <button
-            key={label}
+            key={t(label)}
             type="button"
             className={index === activePanel ? "is-active" : undefined}
             aria-pressed={index === activePanel}
             onClick={() => setActivePanel(index)}
           >
-            {label}
+            {t(label)}
           </button>
         ))}
       </div>
       <div className="background-stage" aria-live="polite">
-        {BG_PANELS.map((p, i) => (
+        {panels.map((p, i) => (
           <BackgroundRows key={p.label} items={p.items} className={i === activePanel ? "is-shown" : undefined} />
         ))}
       </div>

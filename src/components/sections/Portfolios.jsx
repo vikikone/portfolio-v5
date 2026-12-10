@@ -1,3 +1,5 @@
+import { PORTFOLIOS_FI } from "@/data/content-fi";
+import { useLanguage } from "@/localization";
 import { PORTFOLIO_VERSIONS } from "@/data/portfolios";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import { useEffect, useRef, useState } from "react";
@@ -6,6 +8,10 @@ import LinkButton from "../ui/LinkButton";
 import ProjectLinks from "../ui/ProjectLinks";
 
 const Portfolios = () => {
+  const { language, t } = useLanguage();
+  const versions = language === "fi"
+    ? PORTFOLIO_VERSIONS.map((version) => ({ ...version, ...PORTFOLIOS_FI[version.id] }))
+    : PORTFOLIO_VERSIONS;
   const dialogRef = useRef(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
@@ -18,17 +24,17 @@ const Portfolios = () => {
   }, [lightboxIndex]);
 
   return (
-    <Section id="portfolios" index={0} label="Archive" title="Previous portfolios">
+    <Section id="portfolios" index={0} label={t("Archive")} title={t("Previous portfolios")}>
       <div className="skills">
-        {PORTFOLIO_VERSIONS.map((version, i) => (
+        {versions.map((version, i) => (
           <article className="portfolio-card" key={version.id}>
             <button
               type="button"
               className="portfolio-preview"
-              aria-label={`Enlarge preview of ${version.title}`}
+              aria-label={t("enlargePreview", version.title)}
               onClick={() => setLightboxIndex(i)}
             >
-              <img src={version.image} alt={`Preview of ${version.title}`} />
+              <img src={version.image} alt={t("preview", version.title)} />
             </button>
             <div className="portfolio-content">
               <div className="portfolio-meta">
@@ -40,38 +46,37 @@ const Portfolios = () => {
               <p className="portfolio-stack">{version.stack.join(" / ")}</p>
               <ProjectLinks project={version} />
             </div>
-
-            <dialog
-              ref={dialogRef}
-              className="car-lightbox"
-              aria-label={`${version.title} screenshot`}
-              onClose={() => setLightboxIndex(null)}
-              onClick={(event) => {
-                if (event.target === event.currentTarget) dialogRef.current.close();
-              }}
-            >
-              {lightboxIndex !== null && (
-                <>
-                  <button
-                    type="button"
-                    className="car-lightbox-close"
-                    aria-label="Close enlarged screenshot"
-                    onClick={() => dialogRef.current.close()}
-                  >
-                    <span aria-hidden="true">&times;</span>
-                  </button>
-                  <img
-                    src={PORTFOLIO_VERSIONS[lightboxIndex].image}
-                    alt={`${PORTFOLIO_VERSIONS[lightboxIndex].title} screenshot ${lightboxIndex + 1} of ${PORTFOLIO_VERSIONS.length}`}
-                  />
-                </>
-              )}
-            </dialog>
           </article>
         ))}
       </div>
+      <dialog
+        ref={dialogRef}
+        className="car-lightbox"
+        aria-label={lightboxIndex !== null ? t("screenshot", versions[lightboxIndex].title) : undefined}
+        onClose={() => setLightboxIndex(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialogRef.current.close();
+        }}
+      >
+        {lightboxIndex !== null && (
+          <>
+            <button
+              type="button"
+              className="car-lightbox-close"
+              aria-label={t("Close enlarged screenshot")}
+              onClick={() => dialogRef.current.close()}
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <img
+              src={versions[lightboxIndex].image}
+              alt={t("screenshotCount", versions[lightboxIndex].title, lightboxIndex + 1, versions.length)}
+            />
+          </>
+        )}
+      </dialog>
       <div className="actions portfolios-back">
-        <LinkButton href="/" label="← Back to current portfolio" />
+        <LinkButton href="/" label={t("← Back to current portfolio")} />
       </div>
     </Section>
   );
