@@ -1,10 +1,10 @@
 import { PROJECTS_FI } from "@/data/content-fi";
-import { useLanguage } from "@/localization";
 import { ICONS } from "@/data/icons";
-import { PROJECTS } from "@/data/projects";
 import { PROFILE } from "@/data/profile";
+import { PROJECTS } from "@/data/projects";
 import { pad } from "@/hooks/pad";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import { useLanguage } from "@/localization";
 import Section from "../layout/Section";
 import CaseStudy from "../ui/CaseStudy";
 
@@ -18,7 +18,7 @@ const Projects = () => {
   return (
     <Section
       id="projects"
-      index={1}
+      index={2}
       title={(
         <>
           {t("Selected work")}

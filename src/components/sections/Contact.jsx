@@ -1,8 +1,8 @@
 import { PROFILE_FI } from "@/data/content-fi";
-import { useLanguage } from "@/localization";
 import { ICONS } from '@/data/icons';
 import { PROFILE } from '@/data/profile';
 import "@/index.css";
+import { useLanguage } from "@/localization";
 import { copyText } from '@/utils/copyText';
 import { useEffect, useState } from 'react';
 import Section from '../layout/Section';
@@ -19,7 +19,7 @@ const Contact = () => {
   }, [status]);
 
   return (
-    <Section id="contact" index={3} title={t("Let's talk")}>
+    <Section id="contact" index={4} title={t("Let's talk")}>
       <p className="contact-blurb">{language === "fi" ? PROFILE_FI.contactBlurb : PROFILE.contact_blurb}</p>
       <div className="contact-email">
         <span className="contact-email-text">{PROFILE.email}</span>
