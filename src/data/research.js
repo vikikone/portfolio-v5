@@ -1,23 +1,23 @@
 export const RESEARCH = {
   status: "Bachelor's thesis · Metropolia University of Applied Sciences",
-  title: "Automated Dependency Management in JavaScript Applications",
-  lead: "Modern software applications rely heavily on external dependencies. Keeping them secure, compatible and up to date requires continuous maintenance. My thesis explores how dependency management can be effectively automated while accounting for application-specific requirements and preserving developer control.",
+  title: "Automated Dependency Management in JavaScript Applications: A Zalando Case Study",
+  lead: "This thesis investigates automated dependency management in JavaScript applications, focusing on dependency compatibility, software supply chain security and integration into existing CI/CD workflows. The research is based on two practical case studies conducted at Zalando.",
   threads: [
     {
       title: "Dependency automation",
-      body: "I investigated and implemented automated dependency management solutions using GitHub Dependabot and GitHub Actions, focusing on update strategies, dependency compatibility, automated validation and the lifecycle of dependency update pull requests.",
+      body: "Automated dependency update workflows were implemented using GitHub Dependabot and GitHub Actions, incorporating dependency grouping, version constraints, update scheduling, CI validation and stale pull request management.",
     },
     {
-      title: "Application-specific maintenance",
-      body: "Through two practical case studies at Zalando, I explored how dependency management strategies differ between an actively developed application and an application in maintenance mode. The research examines how development priorities, operational requirements and application lifecycle influence automation decisions.",
+      title: "Application-specific maintenance strategies",
+      body: "Dependency management strategies were evaluated across different application lifecycle stages, comparing preventive maintenance in an actively developed application with security-focused maintenance in an application approaching retirement.",
     },
     {
       title: "Software supply chain security",
-      body: "I investigated how automated vulnerability detection and targeted security updates can reduce security risks while balancing maintenance effort, technical constraints and application stability.",
+      body: "Automated vulnerability detection, severity-based prioritisation and targeted security remediation were examined, with consideration of transitive dependencies, version compatibility and application stability.",
     },
   ],
   principle:
-    "Effective automation is not about automating everything, but about understanding what should be automated, why and to what extent.",
+    "Effective dependency automation requires application-specific configuration, reliable automated validation and informed developer decision-making.",
   closing:
-    "This research reflects my broader interest in software engineering practices that improve security, maintainability and long-term software reliability through thoughtful automation.",
+    "The research highlights the role of automation in reducing manual maintenance effort, mitigating security risks and supporting long-term software maintainability.",
 };
