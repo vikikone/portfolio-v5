@@ -1,6 +1,6 @@
 export const RESEARCH = {
   status: "Bachelor's thesis · Metropolia University of Applied Sciences",
-  title: "Automated Dependency Management in JavaScript Applications: A Zalando Case Study",
+  title: "Automated Dependency Management in JavaScript Applications",
   lead: "This thesis investigates automated dependency management in JavaScript applications, focusing on dependency compatibility, software supply chain security and integration into existing CI/CD workflows. The research is based on two practical case studies conducted at Zalando.",
   threads: [
     {
@@ -24,7 +24,7 @@ export const RESEARCH = {
 
 export const RESEARCH_FI = {
   status: "Opinnäytetyö (AMK) · Metropolia Ammattikorkeakoulu",
-  title: "Riippuvuuksien hallinnan automatisointi JavaScript-sovelluksissa: tapaustutkimus Zalandolla",
+  title: "Riippuvuuksien hallinnan automatisointi JavaScript-sovelluksissa",
   lead: "Opinnäytetyössä tutkittiin riippuvuuksien hallinnan automatisointia JavaScript-sovelluksissa. Tutkimuksessa keskityttiin riippuvuuksien yhteensopivuuteen, ohjelmistojen toimitusketjun tietoturvaan ja automaation liittämiseen olemassa oleviin CI/CD-prosesseihin. Työ perustuu kahteen Zalandolla tehtyyn tapaustutkimukseen.",
   threads: [
     {
