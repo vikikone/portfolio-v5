@@ -1,4 +1,5 @@
 export const interfaceFi = {
+  "Research": "Tutkimus",
   "Skip to main content": "Siirry pääsisältöön",
   "Software Engineer": "Ohjelmistokehittäjä",
   "Helsinki, Finland": "Helsinki, Suomi",

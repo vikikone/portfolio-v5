@@ -21,3 +21,27 @@ export const RESEARCH = {
   closing:
     "The research highlights the role of automation in reducing manual maintenance effort, mitigating security risks and supporting long-term software maintainability.",
 };
+
+export const RESEARCH_FI = {
+  status: "Opinnäytetyö (AMK) · Metropolia Ammattikorkeakoulu",
+  title: "Riippuvuuksien hallinnan automatisointi JavaScript-sovelluksissa: tapaustutkimus Zalandolla",
+  lead: "Opinnäytetyössä tutkittiin riippuvuuksien hallinnan automatisointia JavaScript-sovelluksissa. Tutkimuksessa keskityttiin riippuvuuksien yhteensopivuuteen, ohjelmistojen toimitusketjun tietoturvaan ja automaation liittämiseen olemassa oleviin CI/CD-prosesseihin. Työ perustuu kahteen Zalandolla tehtyyn tapaustutkimukseen.",
+  threads: [
+    {
+      title: "Riippuvuuspäivitysten automatisointi",
+      body: "Riippuvuuksien päivitykset automatisoitiin GitHub Dependabotin ja GitHub Actionsin avulla. Työhön kuului riippuvuuksien ryhmittely, versiorajojen määrittely, päivitysten ajoitus, muutosten tarkistus CI-putkessa ja pitkään avoinna olleiden muutospyyntöjen hallinta.",
+    },
+    {
+      title: "Sovelluskohtaiset ylläpitostrategiat",
+      body: "Työssä arvioitiin riippuvuuksien hallintaa sovelluksen elinkaaren eri vaiheissa. Vertailussa olivat aktiivisesti kehitettävän sovelluksen ennakoiva ylläpito ja pian käytöstä poistuvan sovelluksen tietoturvaan painottuva ylläpito.",
+    },
+    {
+      title: "Ohjelmistojen toimitusketjun tietoturva",
+      body: "Työssä tarkasteltiin haavoittuvuuksien automaattista tunnistamista, niiden priorisointia vakavuuden perusteella ja tietoturvakorjausten kohdentamista. Tarkastelussa huomioitiin myös välilliset riippuvuudet, versioiden yhteensopivuus ja sovelluksen vakaus.",
+    },
+  ],
+  principle:
+    "Riippuvuuksien hallinnan tehokas automatisointi edellyttää sovelluskohtaisia asetuksia, luotettavia automaattisia tarkistuksia ja kehittäjiltä tietoon perustuvia päätöksiä.",
+  closing:
+    "Tutkimus osoittaa, miten automaatio voi vähentää käsin tehtävää ylläpitotyötä, pienentää tietoturvariskejä ja helpottaa ohjelmistojen ylläpitoa pitkällä aikavälillä.",
+};

@@ -1,21 +1,25 @@
-import { RESEARCH } from "@/data/research"
+import { RESEARCH, RESEARCH_FI } from "@/data/research"
+import { useLanguage } from "@/localization"
 import { pad } from "@/hooks/pad"
 import Section from "../layout/Section"
 
 const Research = () => {
+  const { language } = useLanguage()
+  const research = language === "fi" ? RESEARCH_FI : RESEARCH
+
   return (
-    <Section id="research" index={1} title={RESEARCH.title}>
+    <Section id="research" index={1} title={research.title}>
       <div className="indent">
         <div className="research-grid">
           <div>
             <p className="eyebrow status">
               <span className="dot" aria-hidden="true" />
-              {RESEARCH.status}
+              {research.status}
             </p>
-            <p className="research-lead">{RESEARCH.lead}</p>
+            <p className="research-lead">{research.lead}</p>
           </div>
           <ol className="threads">
-            {RESEARCH.threads.map((t, i) => (
+            {research.threads.map((t, i) => (
               <li key={t.title}>
                 <span className="thread-num">R.{pad(i)}</span>
                 <h3>{t.title}</h3>
@@ -24,8 +28,8 @@ const Research = () => {
             ))}
           </ol>
         </div>
-        <blockquote className="principle">{RESEARCH.principle}</blockquote>
-        <p className="principle-note">{RESEARCH.closing}</p>
+        <blockquote className="principle">{research.principle}</blockquote>
+        <p className="principle-note">{research.closing}</p>
       </div>
     </Section>
   )
