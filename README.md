@@ -50,7 +50,7 @@ src/
 Clone the repository, navigate to the project directory, and install dependencies:
 
 ```bash
-git clone https://github.com/Viktoriia-code/portfolio-v5.git
+git clone https://github.com/vikikone/portfolio-v5.git
 cd portfolio-v5
 npm install
 ```

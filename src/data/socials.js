@@ -2,7 +2,7 @@ export const SOCIALS = [
   {
     name: "Github",
     src: "/github_white.png",
-    link: "https://github.com/Viktoriia-code",
+    link: "https://github.com/vikikone",
   },
   {
     name: "LinkedIn",

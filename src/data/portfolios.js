@@ -7,7 +7,7 @@ export const PORTFOLIO_VERSIONS = [
     description: "Next.js and Three.js. Built around detailed case studies.",
     image: "/portfolios/portfolio-4.png",
     live: "https://portfolio-v4-rouge.vercel.app/",
-    github: "https://github.com/Viktoriia-code/portfolio-v4",
+    github: "https://github.com/vikikone/portfolio-v4",
     stack: [
       "Next.js",
       "React",
@@ -24,7 +24,7 @@ export const PORTFOLIO_VERSIONS = [
     description: "Plain HTML, CSS and JS. Focused on engineering work and skills.",
     image: "/portfolios/portfolio-3.png",
     live: "https://viktoriia-code.github.io/portfolio-v3/",
-    github: "https://github.com/Viktoriia-code/portfolio-v3",
+    github: "https://github.com/vikikone/portfolio-v3",
     stack: ["HTML", "CSS", "JavaScript"],
   },
   {
@@ -35,7 +35,7 @@ export const PORTFOLIO_VERSIONS = [
     description: "My first React version. Projects with routing.",
     image: "/portfolios/portfolio-2.png",
     live: "https://viktoriia-code.github.io/portfolio-v2/",
-    github: "https://github.com/Viktoriia-code/portfolio-v2",
+    github: "https://github.com/vikikone/portfolio-v2",
     stack: ["React", "Create React App", "Styled Components", "React Router"],
   },
   {
@@ -46,7 +46,7 @@ export const PORTFOLIO_VERSIONS = [
     description: "The very first one. A simple intro page.",
     image: "/portfolios/portfolio-1.png",
     live: "https://viktoriia-code.github.io/portfolio-v1/",
-    github: "https://github.com/Viktoriia-code/portfolio-v1",
+    github: "https://github.com/vikikone/portfolio-v1",
     stack: ["HTML", "CSS", "JavaScript"],
   },
 ];

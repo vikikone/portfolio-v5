@@ -5,7 +5,7 @@ export const PROJECTS = [
     title: "Karto",
     desc: "Karto is an Android mobile application built with Kotlin that helps users plan and manage trips in an intuitive and practical way.",
     link: "",
-    github: "https://github.com/Viktoriia-code/Karto",
+    github: "https://github.com/vikikone/Karto",
     category: "Android Application",
     stats: [ 
       { value: "2", label: "Routing Modes" },
@@ -28,7 +28,7 @@ export const PROJECTS = [
     title: 'Book Garden',
     desc: "Online bookshop dedicated to selling a wide range of new books. The website has a login system, a shopping cart, and review functionality.",
     live: "https://book-garden-be.onrender.com/",
-    github: "https://github.com/Viktoriia-code/Book-Garden-BE",
+    github: "https://github.com/vikikone/Book-Garden-BE",
     category: "Online Web Shop",
     stats: [
       { value: "33", label: "API Endpoints" },
@@ -55,7 +55,7 @@ export const PROJECTS = [
     id: "minimal-notepad",
     title: 'Minimal Notepad',
     desc: "Minimal Notepad is a JavaFX and Spring Boot-based desktop application designed to take, organize and share notes.",
-    github: "https://github.com/Viktoriia-code/Minimal-Notepad",
+    github: "https://github.com/vikikone/Minimal-Notepad",
     category: "Desktop Application",
     stats: [
       { value: "29", label: "API Endpoints" },
@@ -82,7 +82,7 @@ export const PROJECTS = [
     id: "tennis-club-webpage",
     title: "Tennis Club",
     desc: "A modern webpage for a local tennis club. The website has calendar and booking functionality.",
-    github: "https://github.com/Viktoriia-code/tennis-club-website",
+    github: "https://github.com/vikikone/tennis-club-website",
     live: "https://jarvenpaa-tennis.vercel.app/",
     category: "Web Application",
     stats: [
