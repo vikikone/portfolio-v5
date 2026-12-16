@@ -28,6 +28,7 @@ export const interfaceFi = {
   "GitHub profile": "GitHub-profiili",
   "Let's talk": "Ota yhteyttä",
   "Open in email app": "Avaa sähköpostisovelluksessa",
+  "Find on Theseus": "Etsi Theseuksesta",
   "Copy email to clipboard": "Kopioi sähköpostiosoite",
   "Copied!": "Kopioitu!",
   "Couldn't copy, select it instead": "Kopiointi epäonnistui. Valitse osoite ja kopioi se.",

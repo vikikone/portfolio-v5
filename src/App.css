@@ -693,6 +693,10 @@ main:focus {
   line-height: 1.5;
 }
 
+.research-actions {
+  margin-top: 1.25rem;
+}
+
 .threads {
   list-style: none;
   border-top: 2px solid var(--ink);

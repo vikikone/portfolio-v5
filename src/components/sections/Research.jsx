@@ -1,10 +1,12 @@
+import { ICONS } from "@/data/icons"
 import { RESEARCH, RESEARCH_FI } from "@/data/research"
-import { useLanguage } from "@/localization"
 import { pad } from "@/hooks/pad"
+import { useLanguage } from "@/localization"
 import Section from "../layout/Section"
+import LinkButton from "../ui/LinkButton"
 
 const Research = () => {
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
   const research = language === "fi" ? RESEARCH_FI : RESEARCH
 
   return (
@@ -17,6 +19,16 @@ const Research = () => {
               {research.status}
             </p>
             <p className="research-lead">{research.lead}</p>
+            <div className="research-actions">
+              <LinkButton
+                href={research.thesisUrl}
+                icon={ICONS.theseus}
+                label={t("Find on Theseus")}
+                external
+                primary
+                filled
+              />
+            </div>
           </div>
           <ol className="threads">
             {research.threads.map((t, i) => (

@@ -5,6 +5,7 @@ const LinkButton = ({
   label,
   primary = false,
   external = false,
+  filled = !primary,
 }) => {
   return (
     <a
@@ -18,9 +19,9 @@ const LinkButton = ({
           viewBox="0 0 24 24"
           width="16"
           height="16"
-          fill={primary ? "none" : "currentColor"}
-          stroke={primary ? "currentColor" : undefined}
-          strokeWidth={primary ? 1.8 : undefined}
+          fill={filled ? "currentColor" : "none"}
+          stroke={filled ? "none" : "currentColor"}
+          strokeWidth={filled ? undefined : 1.8}
           strokeLinecap={primary ? "round" : undefined}
           strokeLinejoin={primary ? "round" : undefined}
           aria-hidden="true"
