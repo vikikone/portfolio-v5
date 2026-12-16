@@ -28,6 +28,10 @@ const Research = () => {
                 primary
                 filled
               />
+              <LinkButton
+                href={research.thesisPdfUrl}
+                label={t("Read thesis (PDF)")}
+              />
             </div>
           </div>
           <ol className="threads">

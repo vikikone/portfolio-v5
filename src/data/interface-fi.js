@@ -29,6 +29,7 @@ export const interfaceFi = {
   "Let's talk": "Ota yhteyttä",
   "Open in email app": "Avaa sähköpostisovelluksessa",
   "Find on Theseus": "Etsi Theseuksesta",
+  "Read thesis (PDF)": "Lue opinnäytetyö (PDF)",
   "Copy email to clipboard": "Kopioi sähköpostiosoite",
   "Copied!": "Kopioitu!",
   "Couldn't copy, select it instead": "Kopiointi epäonnistui. Valitse osoite ja kopioi se.",
