@@ -736,7 +736,7 @@ main:focus {
 }
 
 .principle-note {
-  max-width: 62ch;
+  max-width: 64ch;
   margin-top: 1rem;
   padding-left: calc(1.25rem + 3px);
   color: var(--ink-2);
