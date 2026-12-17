@@ -19,20 +19,21 @@ const Hero = () => {
           <p className="eyebrow">{t(PROFILE.role)} · {t(PROFILE.location)}</p>
           <h1 className="hero-title">Viktoriia Beloborodova</h1>
           <p className="hero-lede">{language === "fi" ? PROFILE_FI.tagline : PROFILE.tagline}</p>
-          <div className="actions">
-            <LinkButton href="#projects" label={t("Selected work")} primary />
-            <LinkButton href="#contact" label={t("Contact me")} />
+          <div className="hero-actions-row">
+            <div className="actions">
+              <LinkButton href="#projects" label={t("Selected work")} primary />
+              <LinkButton href="#contact" label={t("Contact me")} />
+            </div>
+            <nav className="hero-socials" aria-label={t("Find me online")}>
+              {profiles.map(({ label, href, icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path d={icon} fill="currentColor" />
+                  </svg>
+                </a>
+              ))}
+            </nav>
           </div>
-          <nav className="hero-socials" aria-labelledby="hero-socials-label">
-            <span id="hero-socials-label">{t("Find me online")}</span>
-            {profiles.map(({ label, href, icon }) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                  <path d={icon} fill="currentColor" />
-                </svg>
-              </a>
-            ))}
-          </nav>
         </div>
         <dl className="ledger">
           {(language === "fi" ? HIGHLIGHTS_FI : HIGHLIGHTS).map((h) => (
