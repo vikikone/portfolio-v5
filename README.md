@@ -16,33 +16,36 @@ My personal portfolio website showcasing my background, experience, technical sk
 
 ### Pages
 
-- **Home:** A brief introduction about me.
-- **About:** My background, education, and professional experience.
-- **Projects:** A selection of my software development projects.
-- **Archive:** Previous versions of my portfolio at `/portfolios/`.
-- **Contact:** Ways to get in touch with me.
-- **Not found:** A custom 404 page for unknown paths, with links back home and to the archive.
+- **Home (`/`):** The main portfolio page, with sections for the introduction, background, research, projects, skills, and contact.
+- **Portfolio archive (`/portfolios`):** Previous portfolio versions, with image previews, an enlarged-image dialog, and a link back to the current portfolio.
+- **Not found:** A custom page for unknown paths, with links to the home page and portfolio archive.
 
 ## Project Architecture
 
-The site is a React single-page application built with Vite. `src/main.jsx` mounts the app, and `src/App.jsx` selects the main portfolio, archive (`/portfolios`), or not-found view based on the pathname. If a host routes unknown paths to `index.html`, the app renders its React not-found view. `public/404.html` is a standalone fallback for hosts that serve a 404 document directly, before the React app can load.
+The site is a React single-page application built with Vite. `src/main.jsx` mounts the app, and `src/App.jsx` provides the shared language context, initializes the saved language, theme, and motion preferences, and selects a page from the current pathname. The app handles `/` as the home page, `/portfolios` as the archive, and other paths as not found; it does not use a routing library.
 
-The 404 page includes home and archive links, plus the slide-out theme and animation controls. The static page uses the same saved theme and motion preferences as the app.
+The home and archive pages share the site header and footer. The React not-found page uses the display controls without the shared header or footer. If a host serves a 404 document directly instead of loading the app, `public/404.html` provides a standalone fallback with home and archive links and reads the saved theme and motion preferences.
 
 ```text
 src/
-├── App.jsx                 # App composition, theme and page selection
-├── main.jsx                # React entry point
+├── App.jsx                 # Shared app state and pathname-based page selection
+├── main.jsx                # React entry point and global stylesheet
+├── localization.jsx        # Language context and translation helpers
 ├── components/
-│   ├── layout/             # Shared header, footer and section layout
-│   ├── sections/           # Portfolio page sections
-│   └── ui/                 # Reusable presentation components
-├── data/                   # Portfolio content and configuration
-├── hooks/                  # Reusable React state and behavior
+│   ├── layout/             # Shared header, footer, and section layout
+│   ├── pages/              # Home, archive, and not-found page compositions
+│   ├── sections/           # Home page content and portfolio archive
+│   └── ui/                 # Reusable interface components
+├── data/                   # Portfolio content, navigation, icons, and palettes
+├── hooks/                  # Reusable state and browser behavior
+├── assets/                 # Imported images and assets
 ├── styles/                 # Component-specific stylesheets
 ├── utils/                  # Shared helper functions
 ├── App.css                 # App-level styles
 └── index.css               # Global styles
+
+public/
+└── 404.html                # Standalone fallback for hosts serving a 404 document
 ```
 
 ## How to Run
