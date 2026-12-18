@@ -251,6 +251,10 @@
   .car-next {
     right: 0.4rem;
   }
+
+  .car {
+    width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
