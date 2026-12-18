@@ -1344,7 +1344,8 @@ main:focus {
   }
 
   .hero-grid,
-  .about {
+  .about,
+  .research-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
   }
@@ -1355,6 +1356,10 @@ main:focus {
   }
 
   .about {
+    padding-left: 0;
+  }
+
+  .indent {
     padding-left: 0;
   }
 
