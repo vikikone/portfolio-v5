@@ -11,6 +11,7 @@ import { useBodyBackground } from '@/hooks/useBodyBackground';
 import { useHashScroll } from '@/hooks/useHashScroll';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { getSystemTheme, prefersReducedMotion } from '@/utils/preferences';
+import { Analytics } from '@vercel/analytics/react';
 import { useEffect } from 'react';
 
 const setGround = (hex) => document.documentElement.style.setProperty("--ground", hex);
@@ -48,6 +49,7 @@ function App() {
           <Home motion={motion} />
         )}
         {!isNotFound && <Footer />}
+        <Analytics />
       </div>
     </LanguageContext>
   )
