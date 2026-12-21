@@ -20,6 +20,10 @@ My personal portfolio website showcasing my background, experience, technical sk
 - **Portfolio archive (`/portfolios`):** Previous portfolio versions, with image previews, an enlarged-image dialog, and a link back to the current portfolio.
 - **Not found:** A custom page for unknown paths, with links to the home page and portfolio archive.
 
+## Analytics
+
+The site uses Vercel Web Analytics to report anonymized visitor counts and page views. Enable Analytics in the Vercel project dashboard; data is collected after deployment.
+
 ## Project Architecture
 
 The site is a React single-page application built with Vite. `src/main.jsx` mounts the app, and `src/App.jsx` provides the shared language context, initializes the saved language, theme, and motion preferences, and selects a page from the current pathname. The app handles `/` as the home page, `/portfolios` as the archive, and other paths as not found; it does not use a routing library.
