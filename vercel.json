@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/portfolios",
+      "destination": "/index.html"
+    }
+  ]
+}
