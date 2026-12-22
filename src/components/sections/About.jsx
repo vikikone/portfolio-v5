@@ -1,8 +1,8 @@
-import { ABOUT_FI } from "@/data/content-fi";
-import { useLanguage } from "@/localization";
 import { ABOUT } from '@/data/about';
+import { ABOUT_FI } from "@/data/content-fi";
 import { ICONS } from '@/data/icons';
 import { PROFILE } from '@/data/profile';
+import { useLanguage } from "@/localization";
 import Section from '../layout/Section';
 import BackgroundSummary from '../ui/BackgroundSummary';
 
@@ -31,8 +31,8 @@ const About = ({ motion }) => {
     >
       <div className="about">
         <div className="prose">
-          {(language === "fi" ? ABOUT_FI : ABOUT).map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
+          {(language === "fi" ? ABOUT_FI : ABOUT).map((p, index) => (
+            <p key={index}>{p}</p>
           ))}
         </div>
         <BackgroundSummary animate={motion} />

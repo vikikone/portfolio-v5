@@ -1,11 +1,34 @@
+import { createElement, Fragment } from "react";
+
 export const PROFILE_FI = {
   tagline: "Kehitän full stack -ohjelmistoja ja integroin liiketoimintaa tukevia yritysjärjestelmiä.",
   contactBlurb: "Etsin ohjelmistokehityksen työmahdollisuuksia vuodelle 2027. Jos työskentelet kiinnostavan projektin parissa, etenkin verkko- tai mobiilikehityksen tai AWS:n parissa, kuulisin siitä mielelläni.",
 };
 
 export const ABOUT_FI = [
-  "Kirjoitan parhaillaan opinnäytetyötä riippuvuuksien hallinnasta, valmistaudun AWS Certified Cloud Practitioner -kokeeseen ja etsin seuraavaa työpaikkaani ohjelmistokehityksen parissa.",
-  "Minulla on yli neljän vuoden kokemus IT-alalta, muun muassa yritysjärjestelmistä, logistiikasta ja verkkokaupasta. Viimeksi olin ohjelmistokehitysharjoittelussa Zalandolla, jossa työskentelin laajojen ja suuren kuormituksen ohjelmistojärjestelmien parissa.",
+  createElement(
+    Fragment,
+    null,
+    "Kirjoitan parhaillaan ",
+    createElement("a", { href: "#research", className: "text-link" }, "opinnäytetyötä"),
+    " riippuvuuksien hallinnasta, valmistaudun AWS Certified Cloud Practitioner -kokeeseen ja etsin seuraavaa työpaikkaani ohjelmistokehityksen parissa.",
+  ),
+  createElement(
+    Fragment,
+    null,
+    "Minulla on yli neljän vuoden kokemus IT-alalta, muun muassa yritysjärjestelmistä, logistiikasta ja verkkokaupasta. Viimeksi olin ohjelmistokehitysharjoittelussa Zalandolla, jossa työskentelin laajojen ja suuren kuormituksen ohjelmistojärjestelmien parissa. Lisäksi toteutin verkkosivuston ",
+    createElement(
+      "a",
+      {
+        href: "https://iwwof.com/",
+        target: "_blank",
+        rel: "noopener noreferrer",
+        className: "text-link",
+      },
+      "IWWOF",
+    ),
+    "-järjestölle, joka tukee yli 11 000 työssäkäyvää naista Suomessa.",
+  ),
   "Taustassani yhdistyvät liiketoiminnan johtaminen ja ohjelmistokehitys. Liiketoiminnan johtamisen tutkinto ja yli kolmen vuoden kokemus B2B-alalta ovat opettaneet minulle, kuinka tärkeää on kehittää liiketoiminnan tavoitteita tukevia ohjelmistoja.",
 ];
 
