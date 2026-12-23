@@ -1457,3 +1457,13 @@ main:focus {
     flex-direction: column;
   }
 }
+
+@media (max-width: 600px) {
+  .portfolio-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portfolio-content {
+    padding-left: 0;
+  }
+}
