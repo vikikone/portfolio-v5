@@ -32,7 +32,7 @@ export default function Logo({ motion = true, theme = "dark" }) {
     >
       <img
         className="logo-mark"
-        src={`${import.meta.env.BASE_URL}${theme === "light" ? "logo-light.svg" : "favicon.svg"}`}
+        src={`${import.meta.env.BASE_URL}${theme === "light" ? "logo-light.svg" : "logo-on-dark.svg"}`}
         alt=""
         aria-hidden="true"
       />

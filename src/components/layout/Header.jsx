@@ -111,7 +111,8 @@ const Header = ({ theme, setTheme, motion, setMotion }) => {
           >
             {t(isMenuOpen ? "Close" : "Menu")}
           </button>
-          <div className="display-tools" role="group" aria-label={t("Display controls")}>
+          <div className="display-tools" role="group" aria-label={t("Site settings")}>
+            <LanguageButton />
             <DisplayControls theme={theme} setTheme={setTheme} motion={motion} setMotion={setMotion} />
           </div>
           <nav id="links" className={`links${isMenuOpen ? " is-open" : ""}`} aria-label={t("Primary")}>
