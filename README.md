@@ -5,7 +5,9 @@
 <p align="center">
   <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.3.1-149ECA?logo=react&logoColor=white" alt="React"></a>
   &nbsp;
-  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-8.3.8-646CFF?logo=vite&logoColor=white" alt="Vite"></a>
+  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-8.4.4-646CFF?logo=vite&logoColor=white" alt="Vite"></a>
+  &nbsp;
+  <a href="https://reactrouter.com/"><img src="https://img.shields.io/badge/React%20Router%20DOM-7.18.8-CA4245?logo=reactrouter&logoColor=white" alt="React Router DOM"></a>
   &nbsp;
   <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=white" alt="JavaScript"></a>
 </p>
@@ -20,13 +22,18 @@ My personal portfolio website showcasing my background, experience, technical sk
 - **Portfolio archive (`/portfolios`):** Previous portfolio versions, with image previews, an enlarged-image dialog, and a link back to the current portfolio.
 - **Not found:** A custom page for unknown paths, with links to the home page and portfolio archive.
 
-## Analytics
+## Stack
 
-The site uses Vercel Web Analytics to report anonymized visitor counts and page views. Enable Analytics in the Vercel project dashboard; data is collected after deployment.
+- `react` — UI library
+- `react-dom` — renders React in the browser
+- `react-router-dom` — client-side routing
+- `vite` — build tool and development server
+- `@vercel/analytics` — visitor analytics
+- `Vercel` — hosting
 
 ## Project Architecture
 
-The site is a React single-page application built with Vite. `src/main.jsx` mounts the app, and `src/App.jsx` provides the shared language context, initializes the saved language, theme, and motion preferences, and selects a page from the current pathname. The app handles `/` as the home page, `/portfolios` as the archive, and other paths as not found; it does not use a routing library.
+The site is a React single-page application built with Vite and React Router DOM 7. `src/main.jsx` wraps the app in `BrowserRouter`, and `src/App.jsx` uses `Routes` and `Route` to render the home page, portfolio archive, or not-found page.
 
 The home and archive pages share the site header and footer. The React not-found page uses the display controls without the shared header or footer. If a host serves a 404 document directly instead of loading the app, `public/404.html` provides a standalone fallback with home and archive links and reads the saved theme and motion preferences.
 
@@ -51,6 +58,10 @@ src/
 public/
 └── 404.html                # Standalone fallback for hosts serving a 404 document
 ```
+
+## Analytics
+
+The site uses Vercel Web Analytics to report anonymized visitor counts and page views. Enable Analytics in the Vercel project dashboard; data is collected after deployment.
 
 ## How to Run
 
