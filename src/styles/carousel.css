@@ -238,7 +238,7 @@
   object-position: top;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 750px) {
   .car-arrow {
     width: 2.1rem;
     height: 2.1rem;

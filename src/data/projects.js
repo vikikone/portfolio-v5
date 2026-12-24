@@ -20,7 +20,11 @@ export const PROJECTS = [
       "Optimized responsiveness across Android devices."
     ],
     images: ["/projects/karto-1.gif", "/projects/karto-2.png", "/projects/karto-3.gif"],
-    stack: [{ layer: "Client", items: ["Kotlin", "Android SDK", "Jetpack Compose", "Room", "Google Maps"] },]
+    stack: [
+      { layer: "Client", items: ["Kotlin", "Android SDK", "Jetpack Compose"] },
+      { layer: "Database", items: ["Room"] },
+      { layer: "API", items: ["Google Maps"] }
+    ]
   },
   {
     id: "book-garden",
