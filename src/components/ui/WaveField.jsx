@@ -28,7 +28,7 @@ export default function WaveField({ palettes, additive = false, onGround }) {
     const layout = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth;
-      H = window.innerHeight;
+      H = canvas.clientHeight;
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -127,7 +127,7 @@ export default function WaveField({ palettes, additive = false, onGround }) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      style={{ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: 0, pointerEvents: "none" }}
+      style={{ position: "fixed", inset: 0, width: "100%", height: "100vh", zIndex: 0, pointerEvents: "none" }}
     />
   );
 }
