@@ -1317,7 +1317,7 @@ main:focus {
 }
 
 @media (max-width: 960px) {
-  .lg > main .container {
+  .container {
     padding-inline: clamp(1rem, 4vw, 2.4rem);
   }
 
