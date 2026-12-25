@@ -1210,6 +1210,17 @@ main:focus {
   .tooltip-trigger .copy-tooltip {
     display: none;
   }
+
+  .copy-button .copy-tooltip {
+    left: auto;
+    right: 0;
+    transform: translateY(0.25rem);
+  }
+
+  .copy-button:hover .copy-tooltip,
+  .copy-button:focus-visible .copy-tooltip {
+    transform: translateY(0);
+  }
 }
 
 /* ---------- Footer ---------- */
