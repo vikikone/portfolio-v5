@@ -1,0 +1,13 @@
+name: Runner Check
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  runner-check:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Check runner
+        run: echo "Runner is operational"
